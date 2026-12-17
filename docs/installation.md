@@ -55,9 +55,6 @@ you may want to keep `.mcp.json` out of version control. To use another MCP serv
 `-Ptickproof.mcpJar=<path>`. After upgrading the plugin, run `./gradlew tickproofInit --force` to point at the new
 version.
 
-> The generated skill and `AGENTS.md` section are currently written in Portuguese. Agents follow them fine, and you can
-> edit them freely.
-
 ## 4. Check that it works
 - Open your agent in the mod folder and approve the `tickproof` MCP server.
 - `instance_start {type: "server"}` should answer with `mods` listing `tickproof_bridge` and your mod.

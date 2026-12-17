@@ -1,90 +1,96 @@
 ---
 name: tickproof-validate-feature
-description: Valida no jogo, via o servidor MCP do Tickproof, uma feature de um mod NeoForge contra a spec dela (docs/features/*.md) e entrega um relato com evidências. Use quando pedirem para testar, validar, verificar ou conferir no jogo um bloco, máquina, item ou mecânica do mod, ou depois de implementar/corrigir uma feature.
+description: Validates a NeoForge mod feature in game against its spec (docs/features/*.md) through the Tickproof MCP server, and reports back with evidence. Use when asked to test, validate, verify or check in game a block, machine, item or mechanic of the mod, or after implementing or fixing a feature.
 ---
 
-# Validar feature no jogo (UC-01)
+# Validate a feature in game
 
-Você conduz a validação; o Tickproof executa, observa e mede. Você não precisa pedir ao usuário que abra o jogo.
+You drive the validation; Tickproof executes, observes and measures. You don't need to ask the user to open the game.
 
-## 1. Entender o comportamento esperado
-- Leia a spec em `docs/features/<feature>.md`. As regras R1, R2... são o que você vai verificar.
-- Sem spec? Escreva um rascunho com regras verificáveis (dado / quando / então, em N ticks), mostre ao usuário e só
-  então teste. Nunca invente comportamento esperado em silêncio.
-- Leia a seção "Comportamentos explicitamente intencionais": isso **não** é bug.
+## 1. Understand the expected behavior
+- Read the spec in `docs/features/<feature>.md`. Rules R1, R2... are what you will verify.
+- No spec? Write a draft with verifiable rules (given / when / then, within N ticks), show it to the user, and only then
+  test. Never invent expected behavior silently.
+- Read the "Intentional behavior" section: what it lists is **not** a bug.
 
-## 2. Preparar a instância
-- Lógica (máquinas, inventários, energia): `instance_start` com `type: "server"`. É rápido, headless e começa com um
-  mundo plano limpo (chão de grama em y = -60 sobre pedra; coloque os blocos em y = -59).
-- Visual, GUI ou render: `instance_start` com `type: "client"`, depois `world_open`.
-- Se der `BUILD_FAILED`: corrija o código (arquivo:linha na resposta) e tente de novo.
-- Mudou código Java? Use `instance_restart`. Assinaturas novas e registros exigem reinício.
+## 2. Prepare the instance
+- Logic (machines, inventories, energy): `instance_start` with `type: "server"`. It is fast, headless and starts from a
+  clean flat world (grass floor at y = -60 over stone; place blocks at y = -59).
+- Visuals, GUI or rendering: `instance_start` with `type: "client"`, then `world_open`.
+- On `BUILD_FAILED`: fix the code (file:line in the response) and try again.
+- Changed Java code? Use `instance_restart`. New signatures and registrations need a restart.
 
-## 3. Montar a arena e agir (com determinismo)
-1. Comece com `time_control {action: "freeze"}`: nada anda sem você mandar.
-2. Monte tudo num único `batch_execute` (`world_set_blocks`, `inventory_insert`, `energy_insert`...).
-3. Avance o tempo com `wait_ticks {ticks: N}` (exato e rápido) ou, melhor, com
-   `wait_until {conditions: [...], maxTicks: N}`: para no tick exato em que a condição passou e devolve esperado × obtido.
-4. Meça com `check_conditions` (condições tipadas: `block`, `inventory`, `energy`, `fluid`, `entities`, `nbt`, `logs`, `gui`),
-   `inspect` (capabilities + NBT), `world_get_blocks` e `world_get_entities` (drops). `snapshot_region` antes e
-   `snapshot_diff` depois mostram tudo o que mudou. `events_poll {errorsOnly: true}` acusa exceções do mod.
-5. Interações manuais: `player_use` (clique direito, `item`, `sneak`) e `player_break` (com `item` = ferramenta).
-   GUI (lógica do menu, sem pixels): `gui_open {pos, inventory: [{item, count}]}` → `gui_click {slot, mode}`
-   (`quick_move` = shift+clique) → `gui_state` (slots do bloco/jogador, cursor, data slots como progresso/energia) →
-   `gui_close`. A resposta de `gui_open` mostra o índice de cada slot (a hotbar costuma ficar no fim). Nas condições,
-   `{gui: {slot | carried | data, ...}}`; nos cenários, passos `gui_open`/`gui_click`/`gui_button`/`gui_close`.
-   Para ver a tela de verdade (instância `client`): `gui_open {as: player}` → `screenshot {gui: true}`; aí `gui_state`
-   traz `sync.inSync` (o cliente mostra o mesmo que o servidor calcula).
-6. Persistência (o que é salvo no NBT): `block_reload {pos}` recria o block entity a partir do NBT salvo; inspecione
-   antes e depois (no cenário, passo `reload`).
-   Se `inspect` trouxer `inspector`, prefira esses campos nomeados (`status`, `progress`...) ao NBT cru: nas condições,
-   `{inspector: {pos, field, equals | min | max}}`; ações de teste do mod com `inspector_action {pos, action, args}`
-   (passo de cenário homônimo). Sem inspetor? Sugira ao usuário registrar um (guia `docs/inspetores.md` do Tickproof).
-7. Use `command_run` só quando não houver ferramenta tipada.
+## 3. Build the arena and act (deterministically)
+1. Start with `time_control {action: "freeze"}`: nothing moves unless you say so.
+2. Build everything in a single `batch_execute` (`world_set_blocks`, `inventory_insert`, `energy_insert`...).
+3. Advance time with `wait_ticks {ticks: N}` (exact and fast) or, better, with
+   `wait_until {conditions: [...], maxTicks: N}`: it stops on the exact tick the condition passed and returns expected
+   vs. actual.
+4. Measure with `check_conditions` (typed conditions: `block`, `inventory`, `energy`, `fluid`, `entities`, `nbt`, `logs`,
+   `gui`, `inspector`), `inspect` (capabilities + NBT), `world_get_blocks` and `world_get_entities` (drops).
+   `snapshot_region` before and `snapshot_diff` after show everything that changed. `events_poll {errorsOnly: true}`
+   reports exceptions from the mod.
+5. Manual interactions: `player_use` (right click, `item`, `sneak`) and `player_break` (with `item` = tool).
+   GUI (menu logic, no pixels): `gui_open {pos, inventory: [{item, count}]}` → `gui_click {slot, mode}`
+   (`quick_move` = shift-click) → `gui_state` (block/player slots, cursor, data slots such as progress/energy) →
+   `gui_close`. The `gui_open` response lists each slot's index (the hotbar is usually at the end). In conditions,
+   `{gui: {slot | carried | data, ...}}`; in scenarios, the steps `gui_open`/`gui_click`/`gui_button`/`gui_close`.
+   To see the real screen (`client` instance): `gui_open {as: player}` → `screenshot {gui: true}`; then `gui_state`
+   includes `sync.inSync` (the client shows what the server computes).
+6. Persistence (what is saved to NBT): `block_reload {pos}` recreates the block entity from its saved NBT; inspect
+   before and after (in scenarios, the `reload` step).
+   If `inspect` returns `inspector`, prefer those named fields (`status`, `progress`...) over raw NBT: in conditions,
+   `{inspector: {pos, field, equals | min | max}}`; the mod's test actions run with `inspector_action {pos, action, args}`
+   (scenario step of the same name). No inspector? Suggest the user register one (see `docs/inspetores.md` in the
+   Tickproof repository).
+7. Use `command_run` only when there is no typed tool for the job.
 
-Dicas:
-- Meça a partir de um estado conhecido (inspecione antes e depois). Lembre que a ordem de tick entre blocos vizinhos
-  pode custar 1 tick no início.
-- Para casos de borda (saída quase cheia, energia parcial), prepare o estado direto por NBT:
-  `world_set_blocks {block: "mod:maquina{energy:{energy:100},items:{...}}"}`.
-- Bugs plantados ou flags do mod: `instance_start {systemProperties: {...}}`.
+Tips:
+- Measure from a known state (inspect before and after). Tick order between neighboring blocks can cost 1 tick at the
+  start.
+- For edge cases (nearly full output, partial energy), set the state directly through NBT:
+  `world_set_blocks {block: "mod:machine{energy:{energy:100},items:{...}}"}`.
+- Planted bugs or mod flags: `instance_start {systemProperties: {...}}`.
 
-## 4. Evidência visual (quando a regra é visual)
-`screenshot {from: [x,y,z], lookAt: [x,y,z]}` na instância client. A imagem volta na resposta e o PNG fica em
-`run/tickproof/evidence/screenshots/`.
+## 4. Visual evidence (when the rule is visual)
+`screenshot {from: [x,y,z], lookAt: [x,y,z]}` on the client instance. The image comes back in the response and the PNG
+is saved in `run/tickproof/evidence/screenshots/`.
 
-## 5. Transformar o que validou em teste de regressão
-Quando uma regra estiver verificada, registre-a como cenário para rodar sem IA (formato em
-`vault/06 - Motor de Testes/Modelo de Cenário.md`; exemplos em `example-mod/src/tickproof/scenarios/`):
-1. Atalho: antes de explorar a regra, `recording_start {name}`; ao terminar, `recording_stop` e
-   `recording_to_draft {id, spec, covers}`. O rascunho sai em `_drafts/` com posições relativas e asserções candidatas
-   (valores observados). Remova as candidatas que não pertencem à regra.
-   Montagem grande ou com NBT complexo? `arena_capture {from, to, name}` (inclua a grama em y = -60 como piso) devolve
-   passos `set_block` ou grava uma `.nbt` e o trecho `arena: { structure: ... }`.
-   Ou escreva à mão `src/tickproof/scenarios/_drafts/<feature>/<regra>.yaml` com `spec`, `covers: [R1]`, `setup` e `steps`
-   (posições relativas à arena, y = 0 é o piso). Prefira `assert_eventually`/`assert_never` com limites de ticks.
-2. `scenario_validate {path}` até ficar válido (os erros trazem linha e caminho).
-3. `scenario_run {path}` até passar. Na falha, o relatório traz o passo, esperado × obtido, `diagnosis` (pistas:
-   `exception`, `setup`, `partial`, `inert`, `timing`) e, no `report.json`, `evidence.changesSinceLastAction`: o que o
-   mod mudou sozinho na arena desde a última ação do cenário (nada mudou = o mod não reagiu).
-4. Confirme que o cenário **pega o bug**: se o mod tiver flags de bug, rode com `instance_restart {systemProperties}`
-   e veja o cenário falhar.
-5. Mova o arquivo para fora de `_drafts/` e diga ao usuário que ele precisa revisar e aprovar com
-   `./gradlew tickproofApprove --scenario <id>`. **Você nunca aprova**: não rode essa task nem edite `manifest.json`.
+## 5. Turn what you validated into a regression test
+Once a rule is verified, record it as a scenario that runs without AI. The full format comes from the `scenario_schema`
+tool (or the `tickproof://scenario-schema` resource); `guide` explains the workflow.
+1. Shortcut: before exploring the rule, `recording_start {name}`; when done, `recording_stop` and
+   `recording_to_draft {id, spec, covers}`. The draft lands in `_drafts/` with relative positions and candidate
+   assertions (observed values). Remove the candidates that don't belong to the rule.
+   Large setup or complex NBT? `arena_capture {from, to, name}` (include the grass at y = -60 as the floor) returns
+   `set_block` steps or saves a `.nbt` plus the `arena: { structure: ... }` snippet.
+   Or write `src/tickproof/scenarios/_drafts/<feature>/<rule>.yaml` by hand with `spec`, `covers: [R1]`, `setup` and
+   `steps` (positions relative to the arena, y = 0 is the floor). Prefer `assert_eventually`/`assert_never` with tick
+   limits.
+2. `scenario_validate {path}` until it is valid (errors include line and path).
+3. `scenario_run {path}` until it passes. On failure, the report has the step, expected vs. actual, a `diagnosis`
+   (hints: `exception`, `setup`, `partial`, `inert`, `timing`) and, in `report.json`,
+   `evidence.changesSinceLastAction`: what the mod changed on its own in the arena since the scenario's last action
+   (nothing changed = the mod did not react).
+4. Confirm the scenario **catches the bug**: if the mod has bug flags, run it with `instance_restart {systemProperties}`
+   and watch the scenario fail.
+5. Move the file out of `_drafts/` and tell the user they need to review and approve it with
+   `./gradlew tickproofApprove --scenario <id>`. **You never approve**: don't run that task and don't edit
+   `manifest.json`.
 
-## 6. Relatar
-Para cada regra da spec, informe:
-- **✅ / ❌ / ⚠️ não verificada**;
-- **observado** (números medidos, tick) × **esperado** (valor da spec);
-- **evidência** (resultado do inspect, caminho da screenshot).
+## 6. Report
+For each rule in the spec, give:
+- **✅ / ❌ / ⚠️ not verified**;
+- **observed** (measured numbers, tick) vs. **expected** (value from the spec);
+- **evidence** (inspect output, screenshot path).
 
-Separe **fato observado**, **hipótese** e **sugestão**. Em falha, aponte o provável ponto no código.
+Keep **observed fact**, **hypothesis** and **suggestion** apart. On failure, point to the likely spot in the code.
 
-## Regras inegociáveis
-- Não altere a spec para o teste passar. Se a spec estiver errada, diga isso e pergunte.
-- Não edite cenários com `approval: approved` (veja `scenario_list`). Se um aprovado falhar, o defeito está no mod até
-  prova em contrário; se o teste estiver errado, explique e peça revisão humana. `approval: modified` = alguém alterou
-  um aprovado: avise o usuário.
-- Depois de 3 tentativas de correção falhando na mesma regra, pare e entregue um diagnóstico com evidências.
-- Erros com `GAME_CRASHED` trazem o crash report: leia o arquivo antes de corrigir.
-- Encerre com `instance_stop` quando terminar.
+## Non-negotiable rules
+- Don't change the spec to make a test pass. If the spec is wrong, say so and ask.
+- Don't edit scenarios with `approval: approved` (see `scenario_list`). If an approved scenario fails, the defect is in
+  the mod until proven otherwise; if the test is wrong, explain why and ask for human review. `approval: modified` means
+  someone changed an approved scenario: tell the user.
+- After 3 failed fix attempts on the same rule, stop and deliver a diagnosis with evidence.
+- `GAME_CRASHED` errors include the crash report: read that file before fixing anything.
+- Finish with `instance_stop` when you are done.

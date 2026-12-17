@@ -1,28 +1,28 @@
 ---
-tipo: spec-feature
-feature: id-da-feature
+type: feature-spec
+feature: feature-id
 mod: ${modid}
-status: rascunho
+status: draft
 ---
 
-# Feature: Nome
+# Feature: Name
 
-<!-- Copie este arquivo para docs/features/<feature>.md. Arquivos que começam com "_" são ignorados pelo Tickproof. -->
+<!-- Copy this file to docs/features/<feature>.md. Files whose names start with "_" are ignored by Tickproof. -->
 
-## Propósito
-Uma frase sobre o que a feature faz para o jogador.
+## Purpose
+One sentence on what the feature does for the player.
 
-## Comportamento esperado (regras verificáveis)
-- **R1 — Título:** dado ..., quando ..., então ... (em até N ticks).
+## Expected behavior (verifiable rules)
+- **R1 — Title:** given ..., when ..., then ... (within N ticks).
 
-## Valores de referência
-| Parâmetro | Valor | Tolerância |
+## Reference values
+| Parameter | Value | Tolerance |
 |---|---|---|
 
-## Comportamentos explicitamente intencionais
-(evita que o agente "corrija" algo proposital)
+## Intentional behavior
+(keeps the agent from "fixing" something that is on purpose)
 
-## Fora do escopo
+## Out of scope
 
-## Cenários vinculados
-- `src/tickproof/scenarios/<feature>/....yaml` → cobre R1
+## Linked scenarios
+- `src/tickproof/scenarios/<feature>/....yaml` → covers R1
