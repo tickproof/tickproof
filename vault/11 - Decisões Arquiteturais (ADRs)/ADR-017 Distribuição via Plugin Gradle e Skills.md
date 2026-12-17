@@ -5,7 +5,7 @@ status: aceito
 decisoes_origem: [D28, D29]
 tags: [craftai, tipo/adr, status/aceito]
 criado: 2026-12-16
-atualizado: 2026-12-16
+atualizado: 2026-12-17
 relacionados: ["[[Plugin Gradle]]", "[[Pacote de Skills para Agentes]]"]
 ---
 
@@ -28,6 +28,15 @@ O modder já usa Gradle (ModDevGradle) e JDK. O mod-ponte **nunca** pode ir para
 | Template de projeto (MDK) | Ótimo para projetos novos | Ruim para mods existentes | Cobertura parcial |
 | Só MCP, sem skills | Menos manutenção | Agente usa mal o fluxo | Valor menor |
 | Foco exclusivo em Claude Code | Integração profunda | Fecha o público | Contraria ADR-001 |
+
+## Resultado da implementação (2026-12-17)
+- Um único artefato: o plugin `dev.craftai` (projeto `plugin-dist`) leva a ponte e o servidor MCP embutidos, sempre na
+  mesma versão. A ponte entra só nas runs do CraftAI; `craftaiInit` extrai o servidor MCP para `~/.craftai/<versão>/` e
+  gera `.mcp.json` com o Java do toolchain do mod, a skill, a seção do `AGENTS.md` e o modelo de spec.
+- O plugin checa a compatibilidade (NeoForge mínimo da ponte e a faixa de Minecraft do mod) no Gradle, antes de lançar.
+- Release por tag no GitHub Actions (`release.yml`): GitHub Release com os jars e publicação no Gradle Plugin Portal.
+  Pendente: id definitivo do plugin (o Portal exige namespace do mantenedor) e nome final do produto.
+- Instalação para um terceiro: 2 passos (aplicar o plugin e `./gradlew craftaiInit`), dentro da meta de RNF-11.
 
 ## Consequências
 - Meta de usabilidade: instalação em até 3 passos (RNF-11).

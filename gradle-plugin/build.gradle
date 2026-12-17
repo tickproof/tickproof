@@ -10,10 +10,19 @@ version = '0.1.0-SNAPSHOT'
 // A versão do plugin é a mesma da ponte que ele injeta em projetos externos (dev.craftai:craftai-bridge:<versão>).
 var pluginVersionResource = tasks.register('generateVersionResource') {
     var out = layout.buildDirectory.dir('generated/craftaiVersion')
-    var v = project.version.toString()
-    inputs.property 'version', v
+    // Mesmas chaves do plugin-dist (compatibilidade declarada pela ponte), lidas do gradle.properties do monorepo.
+    var rootProps = new Properties()
+    file('../gradle.properties').withInputStream { rootProps.load(it) }
+    var props = [version: project.version.toString(), neoMin: rootProps.neo_version, mcRange: rootProps.minecraft_version_range,
+                 mcTested: rootProps.minecraft_version]
+    inputs.properties props
     outputs.dir out
-    doLast { out.get().file('craftai-plugin.properties').asFile.with { parentFile.mkdirs(); text = "version=${v}\n" } }
+    doLast {
+        out.get().file('craftai-plugin.properties').asFile.with {
+            parentFile.mkdirs()
+            text = props.collect { k, v -> "${k}=${v}" }.join('\n') + '\n'
+        }
+    }
 }
 sourceSets.main.resources.srcDir(pluginVersionResource)
 

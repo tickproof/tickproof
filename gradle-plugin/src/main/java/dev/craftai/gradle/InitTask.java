@@ -25,7 +25,9 @@ import org.gradle.work.DisableCachingByDefault;
  * {@code ./gradlew craftaiInit}: prepara o projeto do mod para agentes usarem o CraftAI. Cria o que falta e não
  * sobrescreve o que existe (exceto com {@code --force}):
  * <ul>
- *   <li>{@code .mcp.json} na raiz do build, com o servidor {@code craftai} (mescla com servidores já configurados);</li>
+ *   <li>{@code .mcp.json} na raiz do build, com o servidor {@code craftai} (mescla com servidores já configurados). Usa
+ *   caminhos absolutos desta máquina (Java do toolchain e o servidor MCP extraído do plugin): cada desenvolvedor roda
+ *   craftaiInit; considere não versionar o arquivo;</li>
  *   <li>a skill {@code .claude/skills/craftai-validate-feature/SKILL.md} (Claude Code);</li>
  *   <li>a seção do CraftAI no {@code AGENTS.md} (outros agentes), entre marcadores;</li>
  *   <li>{@code docs/features/_TEMPLATE.md} e {@code src/craftai/scenarios/_drafts/}.</li>
@@ -51,9 +53,13 @@ public abstract class InitTask extends DefaultTask {
     @Input
     public abstract Property<String> getModId();
 
-    /** Jar do servidor MCP (padrão: ~/.craftai/craftai-mcp.jar, instalado por craftaiInstallLocal). */
+    /** Jar do servidor MCP (padrão: o embutido no plugin, extraído para ~/.craftai/<versão>/). */
     @Input
     public abstract Property<String> getMcpJar();
+
+    /** Executável Java (21+) para o servidor MCP; absoluto sempre que possível. */
+    @Input
+    public abstract Property<String> getJavaCommand();
 
     @Input
     @Option(option = "force", description = "Sobrescreve a skill, a seção do AGENTS.md e a entrada craftai do .mcp.json.")
@@ -87,7 +93,7 @@ public abstract class InitTask extends DefaultTask {
                 args.add(modulePath);
             }
             JsonObject server = new JsonObject();
-            server.addProperty("command", "java");
+            server.addProperty("command", getJavaCommand().get().replace('\\', '/'));
             server.add("args", args);
             servers.add("craftai", server);
             Files.writeString(mcp, new GsonBuilder().setPrettyPrinting().disableHtmlEscaping().create().toJson(cfg) + "\n", StandardCharsets.UTF_8);
@@ -134,7 +140,7 @@ public abstract class InitTask extends DefaultTask {
         getLogger().lifecycle("CraftAI: criado/atualizado: {}", done.isEmpty() ? "nada" : String.join(", ", done));
         if (!kept.isEmpty()) getLogger().lifecycle("CraftAI: mantido: {}{}", String.join(", ", kept), force ? "" : " (use --force para sobrescrever)");
         if (!new File(getMcpJar().get()).isFile()) {
-            getLogger().warn("CraftAI: o servidor MCP não está em {}. No repositório do CraftAI rode ./gradlew craftaiInstallLocal "
+            getLogger().warn("CraftAI: o servidor MCP não está em {}. No monorepo do CraftAI rode ./gradlew :mcp-server:fatJar "
                     + "(ou passe -Pcraftai.mcpJar=<caminho do craftai-mcp.jar>).", getMcpJar().get());
         }
         getLogger().lifecycle("CraftAI: abra o agente na pasta {} e aprove o servidor MCP 'craftai'. Comece escrevendo uma spec em "

@@ -59,8 +59,13 @@ public class CraftAIPlugin implements Plugin<Project> {
             t.getModuleDirectory().set(project.getProjectDir());
             t.getModulePath().set(project.getPath());
             t.getModId().set(project.provider(() -> modId(project, neoForge)));
-            t.getMcpJar().set(project.getProviders().gradleProperty("craftai.mcpJar").orElse(
-                    new java.io.File(System.getProperty("user.home"), ".craftai/craftai-mcp.jar").getAbsolutePath()));
+            t.getMcpJar().set(project.getProviders().gradleProperty("craftai.mcpJar").orElse(project.provider(() -> {
+                java.io.File embedded = Embedded.extract("craftai-mcp.jar");
+                // Sem jar embutido (plugin incluído no monorepo do CraftAI): o fatJar do mcp-server.
+                return (embedded != null ? embedded : new java.io.File(project.getRootDir(), "mcp-server/build/libs/craftai-mcp.jar"))
+                        .getAbsolutePath();
+            })));
+            t.getJavaCommand().set(project.provider(() -> javaCommand(project)));
             t.getForce().convention(false);
         });
 
@@ -183,23 +188,34 @@ public class CraftAIPlugin implements Plugin<Project> {
                     .extendsFrom(project.getConfigurations().getByName("localRuntime"));
             if (bridge != null) {
                 project.getDependencies().add("localRuntime", bridge);
+            } else if (Embedded.has("craftai-bridge.jar")) {
+                // Plugin de distribuição: a ponte vem embutida (mesma versão do plugin e do servidor MCP).
+                project.getDependencies().add("localRuntime", project.files(Embedded.extract("craftai-bridge.jar")));
             } else {
-                // Mod de outro repositório: a ponte vem do Maven local (./gradlew craftaiInstallLocal no repo do CraftAI).
+                // Plugin publicado sem a ponte embutida: procura no Maven local.
                 project.getRepositories().mavenLocal(repo -> repo.content(c -> c.includeGroup("dev.craftai")));
-                project.getDependencies().add("localRuntime", "dev.craftai:craftai-bridge:" + pluginVersion());
+                project.getDependencies().add("localRuntime", "dev.craftai:craftai-bridge:" + Embedded.version());
             }
         }
-    }
 
-    /** Versão deste plugin (= versão da ponte a injetar), gravada no build em craftai-plugin.properties. */
-    static String pluginVersion() {
-        try (var in = CraftAIPlugin.class.getResourceAsStream("/craftai-plugin.properties")) {
-            var props = new java.util.Properties();
-            if (in != null) props.load(in);
-            return props.getProperty("version", "0.1.0-SNAPSHOT");
-        } catch (java.io.IOException e) {
-            return "0.1.0-SNAPSHOT";
-        }
+        // Compatibilidade (NeoForge/Minecraft) checada no Gradle: aviso na configuração, erro ao lançar uma run do CraftAI.
+        project.afterEvaluate(p -> {
+            var props = Embedded.props();
+            Object modRange = p.findProperty("minecraft_version_range");
+            String neoVersion;
+            try {
+                neoVersion = neoForge.getVersion();
+            } catch (RuntimeException e) {
+                neoVersion = null; // projeto só com NeoForm/vanilla: sem checagem
+            }
+            java.util.List<String> problems = Compatibility.check(neoVersion, props.getProperty("neoMin"),
+                    props.getProperty("mcRange"), modRange == null ? null : modRange.toString());
+            if (problems.isEmpty()) return;
+            String msg = "CraftAI incompatível com este projeto:\n  - " + String.join("\n  - ", problems);
+            p.getLogger().warn(msg);
+            p.getTasks().matching(t -> t.getName().startsWith("runCraftai")).configureEach(t ->
+                    t.doFirst(task -> { throw new org.gradle.api.GradleException(msg); }));
+        });
     }
 
     private static org.gradle.api.file.ConfigurableFileTree scenarioTree(Project project) {
@@ -227,6 +243,28 @@ public class CraftAIPlugin implements Plugin<Project> {
                     .map(Boolean::parseBoolean).orElse(false));
             t.getTags().set(project.getProviders().gradleProperty("craftai.tags").map(CraftAIPlugin::splitTags).orElse(java.util.List.of()));
         });
+    }
+
+    /**
+     * Java para o servidor MCP (21+): o executável do toolchain do mod (geralmente 25), senão o JDK que roda o Gradle se
+     * for 21+, senão "java" do PATH. Caminho absoluto evita depender do PATH (comum quando a IDE gerencia o JDK).
+     */
+    static String javaCommand(Project project) {
+        try {
+            var java = project.getExtensions().findByType(org.gradle.api.plugins.JavaPluginExtension.class);
+            var toolchains = project.getExtensions().findByType(org.gradle.jvm.toolchain.JavaToolchainService.class);
+            if (java != null && toolchains != null && java.getToolchain().getLanguageVersion().isPresent()
+                    && java.getToolchain().getLanguageVersion().get().asInt() >= 21) {
+                return toolchains.launcherFor(java.getToolchain()).get().getExecutablePath().getAsFile().getAbsolutePath();
+            }
+        } catch (RuntimeException e) {
+            project.getLogger().info("CraftAI: toolchain Java indisponível ({}); tentando o JDK do Gradle.", e.getMessage());
+        }
+        if (Runtime.version().feature() >= 21) {
+            java.io.File exe = new java.io.File(System.getProperty("java.home"), "bin/" + (System.getProperty("os.name").toLowerCase(java.util.Locale.ROOT).contains("win") ? "java.exe" : "java"));
+            if (exe.isFile()) return exe.getAbsolutePath();
+        }
+        return "java";
     }
 
     /** Id do mod: propriedade mod_id do template do NeoForge, senão o primeiro mod declarado (fora a ponte). */

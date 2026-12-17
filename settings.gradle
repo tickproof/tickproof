@@ -18,3 +18,5 @@ include 'scenario-model'
 include 'mcp-server'
 include 'bridge'
 include 'example-mod'
+// Plugin para distribuição (com ponte e servidor MCP embutidos). Ver plugin-dist/build.gradle.
+include 'plugin-dist'

@@ -42,7 +42,7 @@ Para o seu mod: aplique o plugin (`id 'dev.craftai'`) junto do ModDevGradle e ap
 
 ## Usando num mod seu
 
-Em outro repositório: `./gradlew craftaiInstallLocal` aqui; no mod, plugin `dev.craftai` e `./gradlew craftaiInit`. Passo a passo em
+Em outro repositório: aplique o plugin `dev.craftai` (ponte e servidor MCP embutidos; por enquanto via `./gradlew craftaiInstallLocal` aqui) e rode `./gradlew craftaiInit` no mod. Passo a passo em
 [docs/instalacao.md](docs/instalacao.md).
 
 ## Da exploração à regressão

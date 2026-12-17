@@ -20,7 +20,8 @@ relacionados: ["[[ADR-017 Distribuição via Plugin Gradle e Skills]]", "[[ADR-0
   - `craftaiServe`: inicia o servidor MCP (útil para depuração).
   - `craftaiMcpConfig`: gera a configuração do cliente MCP (por exemplo `.mcp.json`) apontando para o jar do servidor MCP.
   - `craftaiApprove`: atualiza o manifesto de aprovados (ação humana, [[Proteção de Testes Aprovados]]).
-  - `craftaiInit`: prepara o projeto do mod para agentes (`.mcp.json`, skill, seção do `AGENTS.md`, modelo de spec, `_drafts/`), sem sobrescrever o que existe (`--force` sobrescreve). Implementado em 2026-12-17; ver `docs/instalacao.md`.
+  - `craftaiInit`: prepara o projeto do mod para agentes (`.mcp.json`, skill, seção do `AGENTS.md`, modelo de spec, `_drafts/`), sem sobrescrever o que existe (`--force` sobrescreve). Implementado em 2026-12-17; ver `docs/instalacao.md`. O `.mcp.json` usa o Java do toolchain do mod e o servidor MCP extraído do próprio plugin (ADR-017).
+  - Checagem de compatibilidade (NeoForge mínimo da ponte, faixa de Minecraft do mod): aviso na configuração e erro ao lançar uma run `runCraftai*`.
 - Configurar o source set de teste com cenários e estruturas.
 
 ## Instalação desejada (RNF-11)
