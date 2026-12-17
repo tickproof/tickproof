@@ -67,7 +67,7 @@ gradlePlugin {
             id = 'io.github.tickproof'
             implementationClass = 'io.github.tickproof.gradle.TickproofPlugin'
             displayName = 'Tickproof'
-            description = 'QA automatizado para mods NeoForge com agentes de IA (MCP) e regressão GameTest sem IA.'
+            description = 'Automated QA for NeoForge mods: AI agents explore the live game over MCP and turn what they validate into deterministic GameTest regression tests that run without AI.'
             tags.set(['minecraft', 'neoforge', 'testing', 'gametest', 'mcp', 'ai'])
         }
     }

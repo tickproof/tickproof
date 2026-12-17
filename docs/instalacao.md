@@ -1,5 +1,7 @@
 # Usando o Tickproof num mod seu (outro repositório)
 
+[English](installation.md)
+
 Requisitos: mod NeoForge **26.1.x** (o Tickproof é testado com MC 26.1.2 / NeoForge 26.1.2.130), ModDevGradle 2.x, JDK 25
 para o Gradle do mod e `java` 21+ no PATH para o servidor MCP.
 

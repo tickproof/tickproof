@@ -1,85 +1,105 @@
 # Tickproof
 
-**Framework open source de QA automatizado para mods NeoForge, operado por agentes de IA via MCP.**
+**English** · [Português](README.pt-BR.md)
 
-O agente (ex.: Claude Code) sobe uma instância real do Minecraft com o seu mod, explora o mundo com ferramentas
-tipadas (colocar blocos, inserir itens, ler capabilities, controlar o tempo), valida o comportamento contra a spec da
-feature e transforma o que validou em **testes de regressão determinísticos** (cenários YAML que viram GameTests
-nativos), executáveis sem IA, inclusive em CI.
+**Open-source automated QA for NeoForge mods, driven by AI agents over MCP.**
 
-> Status: **F1 concluída no essencial, F2 em andamento.** Exploração ao vivo (servidor e cliente com screenshot), cenários
-> YAML executados ao vivo e como GameTest nativo, manifesto de aprovados e regressão em CI funcionando. Da F3, já
-> entregues o relatório HTML e a GUI semântica no servidor (menus operados por slot, também em cenários).
-> Veja o [roadmap](vault/09%20-%20Roadmap/Roadmap.md).
+Your agent (e.g. Claude Code) boots a real Minecraft instance with your mod, explores the world through typed tools
+(place blocks, insert items, read capabilities, control time), checks the behavior against the feature's spec, and turns
+what it validated into **deterministic regression tests**: YAML scenarios that become native GameTests and run without
+AI, including in CI.
 
-Plataforma: Minecraft / NeoForge **26.1.x**, Java 25.
+> Status: **early alpha.** Live exploration (server, and client with screenshots), YAML scenarios run live and as native
+> GameTests, an approval manifest, CI regression, an HTML report, semantic GUI control and a mod inspector API all work.
+> Expect breaking changes before 1.0. See the [roadmap](vault/09%20-%20Roadmap/Roadmap.md) (in Portuguese).
 
-## Como funciona
+Platform: Minecraft / NeoForge **26.1.x**, Java 25.
+
+## Quickstart for your mod
+1. Apply the plugin next to ModDevGradle. In `build.gradle`:
+   ```groovy
+   plugins {
+       id 'net.neoforged.moddev' version '2.0.150'
+       id 'io.github.tickproof' version '<latest>'
+   }
+   ```
+   The plugin ships with the bridge mod and the MCP server embedded, so this is the only dependency. Until it is
+   approved on the Gradle Plugin Portal, install it locally from this repository with `./gradlew tickproofInstallLocal`
+   and add `mavenLocal()` to `pluginManagement.repositories`.
+2. Prepare the project for your agent:
+   ```
+   ./gradlew tickproofInit
+   ```
+   This writes `.mcp.json`, a Claude Code skill, an `AGENTS.md` section, a spec template and a drafts folder. It never
+   overwrites existing files unless you pass `--force`.
+3. Open your agent in the mod folder, approve the `tickproof` MCP server and ask, for example:
+   > "Start a server, build my machine next to a power source, insert 3 iron ores and check rule R1 of its spec."
+
+Step-by-step guide: [docs/installation.md](docs/installation.md).
+
+## How it works
 ```
-Agente de IA ──MCP (stdio)──▶ Servidor MCP Tickproof ──Gradle──▶ runTickproofServer / runTickproofClient
-                                    ▲                                   │
-                                    └──── JSON-RPC sobre WebSocket ◀────┘ ponte (mod só de dev, loopback + token)
+AI agent ──MCP (stdio)──▶ Tickproof MCP server ──Gradle──▶ runTickproofServer / runTickproofClient
+                                ▲                                   │
+                                └──── JSON-RPC over WebSocket ◀─────┘ bridge (dev-only mod, loopback + token)
 ```
-- **`mcp-server/`** — servidor MCP (Java, SDK MCP oficial). Lança e controla as instâncias, audita chamadas.
-- **`bridge/`** — mod-ponte injetado só nas runs do Tickproof; executa as operações na server thread.
-- **`gradle-plugin/`** — plugin `io.github.tickproof`: adiciona a ponte, as runs `tickproofServer`/`tickproofClient`/`tickproofGameTest` e as
-  tasks `tickproofTest`/`tickproofApprove` ao seu mod.
-- **`protocol/`** — protocolo ponte↔MCP (JSON-RPC 2.0).
-- **`scenario-model/`** — formato de cenário v1 (YAML → JSON validado, erros com linha) e manifesto de aprovados.
-- **`example-mod/`** — mod piloto com a máquina de referência ([Triturador](docs/features/crusher.md)) e bugs plantáveis.
-- **`vault/`** — documentação de engenharia (Obsidian): visão, requisitos, arquitetura, ADRs, backlog.
+- **`mcp-server/`**: MCP server (Java, official MCP SDK). Launches and controls instances and audits calls.
+- **`bridge/`**: bridge mod, injected only into Tickproof runs. It executes operations on the server thread.
+- **`gradle-plugin/`**: the `io.github.tickproof` plugin. It adds the bridge, the `tickproofServer`/`tickproofClient`/
+  `tickproofGameTest` runs and the `tickproofTest`/`tickproofApprove`/`tickproofInit` tasks to your mod.
+- **`plugin-dist/`**: the published plugin, with the bridge and MCP server embedded.
+- **`protocol/`**: bridge↔MCP protocol (JSON-RPC 2.0).
+- **`scenario-model/`**: scenario format v1 (YAML → validated JSON, errors with line numbers) and the approval manifest.
+- **`example-mod/`**: pilot mod with a reference machine ([Crusher](docs/features/crusher.md)) and bugs you can plant.
+- **`vault/`**: engineering docs (Obsidian, in Portuguese): vision, requirements, architecture, ADRs, backlog.
 
-## Início rápido (Claude Code, neste repositório)
-```bash
-./gradlew :mcp-server:fatJar        # gera mcp-server/build/libs/tickproof-mcp.jar
-```
-O arquivo [`.mcp.json`](.mcp.json) já registra o servidor `tickproof` apontando para o mod de exemplo. Abra o Claude Code na
-raiz do repositório, aprove o servidor MCP e peça, por exemplo:
+## From exploration to regression
+1. **Spec:** `docs/features/<feature>.md` with numbered rules (R1, R2…).
+2. **Scenarios:** `src/tickproof/scenarios/**/*.yaml`. The agent validates them (`scenario_validate`) and runs them live
+   (`scenario_run`) until they pass. Drafts live in `_drafts/`. The full format is in `scenario_schema` and
+   [docs/schema/scenario-v1.schema.json](docs/schema/scenario-v1.schema.json).
+3. **Approval (by a human):** `./gradlew tickproofApprove --scenario <id>` records the scenario's hash in
+   `src/tickproof/manifest.json`. `--list` shows the state. The agent has no approval tool, by design.
+4. **Regression without AI:** `./gradlew tickproofTest` runs the approved scenarios on a headless GameTest server and
+   writes `build/tickproof/gametest/junit.xml` and `report.html` (failed step, expected vs. actual, logs, arena state,
+   what changed since the last action). It fails if any scenario fails **or** if an approved scenario was edited.
+   - `-Ptickproof.includeUnapproved=true` includes unapproved scenarios.
+   - `-Ptickproof.tests=mymod:crusher/*` filters by id; `-Ptickproof.tags=gui,!slow` filters by tag.
+   - `-Ptickproof.repeat=20` repeats each scenario and reports flaky ones.
+   - Each run is recorded in `build/tickproof/runs/<run-id>/`; `-Ptickproof.replay=<run-id>` re-runs it with the same
+     scenarios and parameters.
 
-> "Suba um servidor, monte um triturador ao lado de um gerador criativo, coloque 3 minérios de ferro e verifique a spec R1."
-
-Para o seu mod: aplique o plugin (`id 'io.github.tickproof'`) junto do ModDevGradle e aponte `--project-dir`/`--module` para o seu projeto.
-
-## Usando num mod seu
-
-Em outro repositório: aplique o plugin `io.github.tickproof` (ponte e servidor MCP embutidos; por enquanto via `./gradlew tickproofInstallLocal` aqui) e rode `./gradlew tickproofInit` no mod. Passo a passo em
-[docs/instalacao.md](docs/instalacao.md).
-
-## Da exploração à regressão
-1. **Spec:** `docs/features/<feature>.md` com regras numeradas (R1, R2…).
-2. **Cenários:** `src/tickproof/scenarios/**/*.yaml` ([formato v1](vault/06%20-%20Motor%20de%20Testes/Modelo%20de%20Cen%C3%A1rio.md));
-   o agente valida (`scenario_validate`) e executa ao vivo (`scenario_run`) até passar. Rascunhos ficam em `_drafts/`.
-3. **Aprovação (humana):** `./gradlew tickproofApprove --scenario <id>` grava o hash em `src/tickproof/manifest.json`.
-   `--list` mostra o estado. O agente não tem ferramenta de aprovação (ADR-015).
-4. **Regressão sem IA:** `./gradlew tickproofTest` roda os aprovados num servidor GameTest headless, gera
-   `build/tickproof/gametest/junit.xml` + `report.html` (passo que falhou, esperado × obtido, logs e estado da arena) e
-   falha se algum cenário falhar **ou** se um aprovado foi alterado ("teste modificado").
-   `-Ptickproof.includeUnapproved=true` inclui os não aprovados; `-Ptickproof.tests=meumod:crusher/*` filtra por id e
-   `-Ptickproof.tags=gui,!lento` por tags;
-   `-Ptickproof.repeat=20` repete cada cenário (o relatório mostra a taxa de falha por cenário e acusa instáveis).
-   Cada execução fica registrada em `build/tickproof/runs/<run-id>/` (`run.json` com versões, commit, parâmetros e
-   falhas + os cenários usados); `-Ptickproof.replay=<run-id>` reexecuta com os mesmos cenários e parâmetros.
-
-## Ferramentas MCP disponíveis
-| Grupo | Ferramentas |
+## MCP tools
+| Group | Tools |
 |---|---|
-| Instâncias | `instance_start` (client/server, `systemProperties`, `resetWorld`), `instance_status`, `instance_stop`, `instance_restart`, `instance_logs` |
-| Mundo | `world_get_blocks`, `world_set_blocks`, `world_get_entities` |
-| Inspeção | `inspect` (blockstate + capabilities de itens/energia/fluidos + NBT + campos do inspetor do mod), `inspector_action` (ações registradas pelo mod; ver [docs/inspetores.md](docs/inspetores.md)) |
+| Instances | `instance_start` (client/server, `systemProperties`, `resetWorld`), `instance_status`, `instance_stop`, `instance_restart`, `instance_logs` |
+| World | `world_get_blocks`, `world_set_blocks`, `world_get_entities` |
+| Inspection | `inspect` (blockstate, item/energy/fluid capabilities, NBT, and fields from the mod's inspector), `inspector_action` (actions the mod registers; see [docs/inspetores.md](docs/inspetores.md), in Portuguese) |
 | Capabilities | `inventory_insert`, `inventory_extract`, `energy_insert`, `energy_extract` |
-| Jogador | `player_use`, `player_break` (FakePlayer, com item/ferramenta na mão) |
-| Persistência | `block_reload` (recria o block entity a partir do NBT salvo; passo `reload` nos cenários) |
-| GUI | `gui_open`, `gui_state`, `gui_click`, `gui_button`, `gui_close` (slots, cursor, data slots; `as: player` abre a tela real no cliente e confere a sincronização) |
-| Tempo | `time_control` (freeze/unfreeze/step/sprint/rate/query), `wait_ticks` (exato e rápido), `wait_until` (condições tipadas) |
-| Verificação | `check_conditions` (esperado × obtido), `events_poll` (logs/exceções), `snapshot_region`, `snapshot_diff` |
-| Cliente | `world_open`, `client_state`, `screenshot` (imagem inline) |
-| Cenários | `scenario_validate`, `scenario_run`, `scenario_list` (com estado de aprovação) |
-| Gravação | `recording_start`, `recording_stop`, `recording_to_draft` (exploração gravada → rascunho de cenário), `arena_capture` (montagem → passos ou .nbt) |
-| Specs | `spec_coverage` (regras sem cenário), `guide`; `scenario_schema`; Resources `tickproof://specs`, `tickproof://scenarios`, `tickproof://scenario-schema`, `tickproof://guide` |
-| Outros | `command_run` (só em mundo de teste), `batch_execute` |
+| Player | `player_use`, `player_break` (FakePlayer, with an item or tool in hand) |
+| Persistence | `block_reload` (recreates the block entity from its saved NBT; `reload` step in scenarios) |
+| GUI | `gui_open`, `gui_state`, `gui_click`, `gui_button`, `gui_close` (slots, cursor, data slots; `as: player` opens the real screen on the client and checks sync) |
+| Time | `time_control` (freeze/unfreeze/step/sprint/rate/query), `wait_ticks` (exact and fast), `wait_until` (typed conditions) |
+| Verification | `check_conditions` (expected vs. actual), `events_poll` (logs/exceptions), `snapshot_region`, `snapshot_diff` |
+| Client | `world_open`, `client_state`, `screenshot` (inline image) |
+| Scenarios | `scenario_validate`, `scenario_run`, `scenario_list` (with approval state) |
+| Recording | `recording_start`, `recording_stop`, `recording_to_draft` (recorded exploration → scenario draft), `arena_capture` (setup → steps or .nbt) |
+| Specs | `spec_coverage` (rules without a scenario), `guide`, `scenario_schema`; resources `tickproof://specs`, `tickproof://scenarios`, `tickproof://scenario-schema`, `tickproof://guide` |
+| Other | `command_run` (test worlds only), `batch_execute` |
 
-Segurança: a ponte só ativa em desenvolvimento, aceita apenas conexão loopback com token, e o servidor de teste usa um
-mundo plano efêmero em `run/tickproof/` (ver `vault/08 - Segurança/`).
+## Security
+The bridge only activates in development, accepts only loopback connections with a token, and the test server uses an
+ephemeral flat world in `run/tickproof/`. Tickproof never edits your mod's source code and has no tool to run arbitrary
+code. Details in `vault/08 - Segurança/` (in Portuguese).
 
-## Licença
+## Working on Tickproof itself
+```bash
+./gradlew build                     # everything
+./gradlew :mcp-server:fatJar        # mcp-server/build/libs/tickproof-mcp.jar
+./gradlew :example-mod:tickproofTest -Ptickproof.includeUnapproved=true
+```
+The repository's [`.mcp.json`](.mcp.json) already points the `tickproof` server at the example mod. See
+[CONTRIBUTING.md](CONTRIBUTING.md) and [AGENTS.md](AGENTS.md).
+
+## License
 [MIT](LICENSE)
