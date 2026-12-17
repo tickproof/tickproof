@@ -1,14 +1,14 @@
 ---
 tipo: moc
 status: vivo
-tags: [craftai, tipo/moc]
+tags: [tickproof, tipo/moc]
 criado: 2026-12-16
 atualizado: 2026-12-16
 ---
 
-# CraftAI — Home
+# Tickproof — Home
 
-> Framework open source de QA automatizado para mods NeoForge: o agente explora o jogo via MCP e transforma o que validou em testes de regressão determinísticos. Codinome provisório.
+> Framework open source de QA automatizado para mods NeoForge: o agente explora o jogo via MCP e transforma o que validou em testes de regressão determinísticos.
 
 **Estado:** planejamento concluído e revisado pelo usuário (2026-12-16); próxima etapa: F0 — Fundação → [[Status do Planejamento]] · [[Roadmap]]
 

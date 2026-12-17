@@ -1,7 +1,7 @@
 ---
 tipo: arquitetura
 status: aceito
-tags: [craftai, tipo/arquitetura]
+tags: [tickproof, tipo/arquitetura]
 criado: 2026-12-16
 atualizado: 2026-12-17
 relacionados: ["[[Relatórios]]", "[[Auditoria e Reprodutibilidade]]", "[[Isolamento de Mundos]]"]
@@ -11,7 +11,7 @@ relacionados: ["[[Relatórios]]", "[[Auditoria e Reprodutibilidade]]", "[[Isolam
 
 ## No repositório do mod (versionado)
 ```
-src/craftai/                        # fora dos source sets Java: o plugin compila para build/craftai/
+src/tickproof/                        # fora dos source sets Java: o plugin compila para build/tickproof/
 ├── scenarios/                      # cenários (aprovados e não aprovados)
 │   ├── crusher/processing.yaml
 │   └── _drafts/                    # rascunhos: não vão para o jogo
@@ -23,7 +23,7 @@ docs/features/                      # specs de feature (ADR-016)
 
 ## No diretório de execução (não versionado)
 ```
-run/craftai/
+run/tickproof/
 ├── worlds/
 │   ├── persistent/                 # mundo da instância persistente
 │   └── ephemeral/<run-id>/         # cópia por execução, apagada ao final (configurável)
@@ -31,7 +31,7 @@ run/craftai/
 │   ├── summary.md / summary.json   # resumo para o agente
 │   ├── junit.xml
 │   ├── report.html                 # F3
-│   ├── run.json                    # versões, seed, configuração, hashes (RNF-12) — hoje em <mod>/build/craftai/runs/
+│   ├── run.json                    # versões, seed, configuração, hashes (RNF-12) — hoje em <mod>/build/tickproof/runs/
 │   └── evidence/<step>/            # screenshots, snapshots, trechos de log
 ├── sessions/<session-id>/
 │   ├── trace.jsonl                 # ações da exploração (base do rascunho)

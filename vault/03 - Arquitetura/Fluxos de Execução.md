@@ -1,7 +1,7 @@
 ---
 tipo: arquitetura
 status: aceito
-tags: [craftai, tipo/arquitetura]
+tags: [tickproof, tipo/arquitetura]
 criado: 2026-12-16
 atualizado: 2026-12-16
 relacionados: ["[[Casos de Uso]]", "[[Visão Geral da Arquitetura]]"]
@@ -47,7 +47,7 @@ sequenceDiagram
     M-->>A: rascunho de cenário (YAML) + arena
     A->>A: Adiciona asserções tipadas, vincula à spec
     A->>M: scenario.run(rascunho, mode=ephemeral)
-    M->>G: craftaiTest --scenario ...
+    M->>G: tickproofTest --scenario ...
     G->>H: inicia servidor dedicado com runner
     H-->>M: resultado por passo
     M-->>A: resumo (passou/falhou + evidências)
@@ -60,7 +60,7 @@ sequenceDiagram
     participant CI
     participant G as Gradle
     participant H as Servidor headless
-    CI->>G: ./gradlew craftaiTest
+    CI->>G: ./gradlew tickproofTest
     G->>G: Verifica manifesto (cenários modificados?)
     G->>H: runGameTestServer com cenários aprovados
     H-->>G: resultados

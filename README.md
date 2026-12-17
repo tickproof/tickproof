@@ -1,4 +1,4 @@
-# CraftAI *(nome provisório)*
+# Tickproof
 
 **Framework open source de QA automatizado para mods NeoForge, operado por agentes de IA via MCP.**
 
@@ -16,14 +16,14 @@ Plataforma: Minecraft / NeoForge **26.1.x**, Java 25.
 
 ## Como funciona
 ```
-Agente de IA ──MCP (stdio)──▶ Servidor MCP CraftAI ──Gradle──▶ runCraftaiServer / runCraftaiClient
+Agente de IA ──MCP (stdio)──▶ Servidor MCP Tickproof ──Gradle──▶ runTickproofServer / runTickproofClient
                                     ▲                                   │
                                     └──── JSON-RPC sobre WebSocket ◀────┘ ponte (mod só de dev, loopback + token)
 ```
 - **`mcp-server/`** — servidor MCP (Java, SDK MCP oficial). Lança e controla as instâncias, audita chamadas.
-- **`bridge/`** — mod-ponte injetado só nas runs do CraftAI; executa as operações na server thread.
-- **`gradle-plugin/`** — plugin `dev.craftai`: adiciona a ponte, as runs `craftaiServer`/`craftaiClient`/`craftaiGameTest` e as
-  tasks `craftaiTest`/`craftaiApprove` ao seu mod.
+- **`bridge/`** — mod-ponte injetado só nas runs do Tickproof; executa as operações na server thread.
+- **`gradle-plugin/`** — plugin `io.github.tickproof`: adiciona a ponte, as runs `tickproofServer`/`tickproofClient`/`tickproofGameTest` e as
+  tasks `tickproofTest`/`tickproofApprove` ao seu mod.
 - **`protocol/`** — protocolo ponte↔MCP (JSON-RPC 2.0).
 - **`scenario-model/`** — formato de cenário v1 (YAML → JSON validado, erros com linha) e manifesto de aprovados.
 - **`example-mod/`** — mod piloto com a máquina de referência ([Triturador](docs/features/crusher.md)) e bugs plantáveis.
@@ -31,34 +31,34 @@ Agente de IA ──MCP (stdio)──▶ Servidor MCP CraftAI ──Gradle──�
 
 ## Início rápido (Claude Code, neste repositório)
 ```bash
-./gradlew :mcp-server:fatJar        # gera mcp-server/build/libs/craftai-mcp.jar
+./gradlew :mcp-server:fatJar        # gera mcp-server/build/libs/tickproof-mcp.jar
 ```
-O arquivo [`.mcp.json`](.mcp.json) já registra o servidor `craftai` apontando para o mod de exemplo. Abra o Claude Code na
+O arquivo [`.mcp.json`](.mcp.json) já registra o servidor `tickproof` apontando para o mod de exemplo. Abra o Claude Code na
 raiz do repositório, aprove o servidor MCP e peça, por exemplo:
 
 > "Suba um servidor, monte um triturador ao lado de um gerador criativo, coloque 3 minérios de ferro e verifique a spec R1."
 
-Para o seu mod: aplique o plugin (`id 'dev.craftai'`) junto do ModDevGradle e aponte `--project-dir`/`--module` para o seu projeto.
+Para o seu mod: aplique o plugin (`id 'io.github.tickproof'`) junto do ModDevGradle e aponte `--project-dir`/`--module` para o seu projeto.
 
 ## Usando num mod seu
 
-Em outro repositório: aplique o plugin `dev.craftai` (ponte e servidor MCP embutidos; por enquanto via `./gradlew craftaiInstallLocal` aqui) e rode `./gradlew craftaiInit` no mod. Passo a passo em
+Em outro repositório: aplique o plugin `io.github.tickproof` (ponte e servidor MCP embutidos; por enquanto via `./gradlew tickproofInstallLocal` aqui) e rode `./gradlew tickproofInit` no mod. Passo a passo em
 [docs/instalacao.md](docs/instalacao.md).
 
 ## Da exploração à regressão
 1. **Spec:** `docs/features/<feature>.md` com regras numeradas (R1, R2…).
-2. **Cenários:** `src/craftai/scenarios/**/*.yaml` ([formato v1](vault/06%20-%20Motor%20de%20Testes/Modelo%20de%20Cen%C3%A1rio.md));
+2. **Cenários:** `src/tickproof/scenarios/**/*.yaml` ([formato v1](vault/06%20-%20Motor%20de%20Testes/Modelo%20de%20Cen%C3%A1rio.md));
    o agente valida (`scenario_validate`) e executa ao vivo (`scenario_run`) até passar. Rascunhos ficam em `_drafts/`.
-3. **Aprovação (humana):** `./gradlew craftaiApprove --scenario <id>` grava o hash em `src/craftai/manifest.json`.
+3. **Aprovação (humana):** `./gradlew tickproofApprove --scenario <id>` grava o hash em `src/tickproof/manifest.json`.
    `--list` mostra o estado. O agente não tem ferramenta de aprovação (ADR-015).
-4. **Regressão sem IA:** `./gradlew craftaiTest` roda os aprovados num servidor GameTest headless, gera
-   `build/craftai/gametest/junit.xml` + `report.html` (passo que falhou, esperado × obtido, logs e estado da arena) e
+4. **Regressão sem IA:** `./gradlew tickproofTest` roda os aprovados num servidor GameTest headless, gera
+   `build/tickproof/gametest/junit.xml` + `report.html` (passo que falhou, esperado × obtido, logs e estado da arena) e
    falha se algum cenário falhar **ou** se um aprovado foi alterado ("teste modificado").
-   `-Pcraftai.includeUnapproved=true` inclui os não aprovados; `-Pcraftai.tests=meumod:crusher/*` filtra por id e
-   `-Pcraftai.tags=gui,!lento` por tags;
-   `-Pcraftai.repeat=20` repete cada cenário (o relatório mostra a taxa de falha por cenário e acusa instáveis).
-   Cada execução fica registrada em `build/craftai/runs/<run-id>/` (`run.json` com versões, commit, parâmetros e
-   falhas + os cenários usados); `-Pcraftai.replay=<run-id>` reexecuta com os mesmos cenários e parâmetros.
+   `-Ptickproof.includeUnapproved=true` inclui os não aprovados; `-Ptickproof.tests=meumod:crusher/*` filtra por id e
+   `-Ptickproof.tags=gui,!lento` por tags;
+   `-Ptickproof.repeat=20` repete cada cenário (o relatório mostra a taxa de falha por cenário e acusa instáveis).
+   Cada execução fica registrada em `build/tickproof/runs/<run-id>/` (`run.json` com versões, commit, parâmetros e
+   falhas + os cenários usados); `-Ptickproof.replay=<run-id>` reexecuta com os mesmos cenários e parâmetros.
 
 ## Ferramentas MCP disponíveis
 | Grupo | Ferramentas |
@@ -75,11 +75,11 @@ Em outro repositório: aplique o plugin `dev.craftai` (ponte e servidor MCP embu
 | Cliente | `world_open`, `client_state`, `screenshot` (imagem inline) |
 | Cenários | `scenario_validate`, `scenario_run`, `scenario_list` (com estado de aprovação) |
 | Gravação | `recording_start`, `recording_stop`, `recording_to_draft` (exploração gravada → rascunho de cenário), `arena_capture` (montagem → passos ou .nbt) |
-| Specs | `spec_coverage` (regras sem cenário), `guide`; `scenario_schema`; Resources `craftai://specs`, `craftai://scenarios`, `craftai://scenario-schema`, `craftai://guide` |
+| Specs | `spec_coverage` (regras sem cenário), `guide`; `scenario_schema`; Resources `tickproof://specs`, `tickproof://scenarios`, `tickproof://scenario-schema`, `tickproof://guide` |
 | Outros | `command_run` (só em mundo de teste), `batch_execute` |
 
 Segurança: a ponte só ativa em desenvolvimento, aceita apenas conexão loopback com token, e o servidor de teste usa um
-mundo plano efêmero em `run/craftai/` (ver `vault/08 - Segurança/`).
+mundo plano efêmero em `run/tickproof/` (ver `vault/08 - Segurança/`).
 
 ## Licença
 [MIT](LICENSE)

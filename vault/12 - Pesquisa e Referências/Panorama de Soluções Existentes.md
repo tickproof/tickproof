@@ -1,7 +1,7 @@
 ---
 tipo: pesquisa
 status: aceito
-tags: [craftai, tipo/pesquisa]
+tags: [tickproof, tipo/pesquisa]
 criado: 2026-12-16
 atualizado: 2026-12-16
 relacionados: ["[[Posicionamento e Diferenciais]]", "[[Fontes]]"]

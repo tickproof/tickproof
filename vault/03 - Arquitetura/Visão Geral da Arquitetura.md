@@ -1,7 +1,7 @@
 ---
 tipo: arquitetura
 status: aceito
-tags: [craftai, tipo/arquitetura]
+tags: [tickproof, tipo/arquitetura]
 criado: 2026-12-16
 atualizado: 2026-12-16
 relacionados: ["[[Protocolo da Ponte]]", "[[Ciclo de Vida de Instâncias]]", "[[Fluxos de Execução]]", "[[Persistência, Logs e Evidências]]"]
@@ -13,11 +13,11 @@ relacionados: ["[[Protocolo da Ponte]]", "[[Ciclo de Vida de Instâncias]]", "[[
 ```mermaid
 flowchart LR
     Dev([Desenvolvedor]) -->|pede features, aprova testes| Agent[Agente de IA<br/>Claude Code, outros]
-    Agent -->|MCP stdio| CraftAI[[CraftAI]]
-    CraftAI -->|inicia via Gradle, controla| MC[(Minecraft 26.1<br/>NeoForge + mod em desenvolvimento)]
+    Agent -->|MCP stdio| Tickproof[[Tickproof]]
+    Tickproof -->|inicia via Gradle, controla| MC[(Minecraft 26.1<br/>NeoForge + mod em desenvolvimento)]
     Agent -->|edita código| Repo[(Repositório do mod)]
-    CraftAI -->|lê specs, escreve cenários e evidências| Repo
-    CI[CI<br/>GitHub Actions] -->|task Gradle| CraftAI
+    Tickproof -->|lê specs, escreve cenários e evidências| Repo
+    CI[CI<br/>GitHub Actions] -->|task Gradle| Tickproof
 ```
 
 ## Contêineres (C4 nível 2)
@@ -32,8 +32,8 @@ flowchart TB
             Rep[Gerador de Relatórios]
             Aud[Auditoria]
         end
-        subgraph Gradle[Gradle + Plugin CraftAI]
-            Tasks[Tasks: craftaiServe, craftaiTest, runs injetadas]
+        subgraph Gradle[Gradle + Plugin Tickproof]
+            Tasks[Tasks: tickproofServe, tickproofTest, runs injetadas]
         end
         subgraph Game[Processo: Minecraft - cliente ou servidor dedicado]
             BS[Ponte Servidor<br/>mundo, FakePlayer, capabilities, ticks, logs]
@@ -42,7 +42,7 @@ flowchart TB
             Mod[Mod em desenvolvimento]
         end
         FS[(Repo do mod<br/>specs, cenários, .nbt, manifesto)]
-        Run[(run/craftai/<br/>mundos, evidências, auditoria)]
+        Run[(run/tickproof/<br/>mundos, evidências, auditoria)]
     end
     Agent -- MCP stdio --> Tools
     IM -- executa --> Tasks
@@ -68,7 +68,7 @@ flowchart TB
 
 ## Organização do código (proposta de monorepo)
 ```
-craftai/
+tickproof/
 ├── protocol/        # contratos JSON-RPC, DTOs, versão do protocolo (compartilhado)
 ├── scenario-model/  # modelo de cenário, JSON Schema, validação (compartilhado)
 ├── bridge/          # mod NeoForge: ponte servidor + cliente + runner de cenários
@@ -81,7 +81,7 @@ Código dependente da versão do Minecraft fica isolado em pacotes de adaptadore
 
 ## Princípios arquiteturais
 1. **O processo do jogo é descartável; o MCP é persistente** ([[ADR-004 Servidor MCP Externo em Java]]).
-2. **O executor é determinístico; a inteligência fica no agente** ([[ADR-014 CraftAI Não Altera Código-fonte]]).
+2. **O executor é determinístico; a inteligência fica no agente** ([[ADR-014 Tickproof Não Altera Código-fonte]]).
 3. **Nativo antes de próprio:** GameTest, capabilities, `/tick`, ModDevGradle.
 4. **Contratos compartilhados** entre MCP e ponte num módulo único.
 5. **Tudo auditável e reproduzível** ([[Auditoria e Reprodutibilidade]]).

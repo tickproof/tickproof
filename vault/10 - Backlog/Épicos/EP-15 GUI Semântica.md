@@ -4,7 +4,7 @@ id: EP-15
 fase: F3
 prioridade: 15
 status: em-andamento
-tags: [craftai, tipo/epico, fase/f3]
+tags: [tickproof, tipo/epico, fase/f3]
 criado: 2026-12-16
 atualizado: 2026-12-17
 ---

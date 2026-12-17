@@ -1,7 +1,7 @@
 ---
 tipo: roadmap
 status: aceito
-tags: [craftai, tipo/roadmap]
+tags: [tickproof, tipo/roadmap]
 criado: 2026-12-16
 atualizado: 2026-12-17
 relacionados: ["[[Escopo do MVP]]", "[[Backlog (MOC)]]", "[[ADR-022 Screenshot Antecipada no Roadmap]]"]
@@ -40,10 +40,10 @@ flowchart LR
 - **Spikes:** cenário YAML via `/test` em 26.1; `/tick freeze` × GameTest (R-02).
 - **Critério de saída:** UC-02 e UC-03 funcionando no mod de exemplo; CI verde com ≥ 5 cenários; taxa de flaky < 1% em 100 execuções; bugs plantados detectados.
 - **Estado (2026-12-16):** localmente atendido: 7 arquivos / 10 instâncias de cenário, 180 execuções sem falha
-  (`-Pcraftai.repeat=20`), 5/5 bugs plantados detectados, gravação → rascunho, manifesto de aprovados. Falta: rodar no
+  (`-Ptickproof.repeat=20`), 5/5 bugs plantados detectados, gravação → rascunho, manifesto de aprovados. Falta: rodar no
   CI real (repositório sem remoto) e aprovação humana dos cenários do mod de exemplo.
 - **Estado (2026-12-17):** 9 arquivos / 12 instâncias (inclui GUI e persistência; spec do triturador 11/11 regras cobertas); **1000 execuções sem falha** com
-  `-Pcraftai.repeat=100` (RNF-02 atendida localmente, ~1 min); `run.json` + `-Pcraftai.replay`; JSON Schema publicado;
+  `-Ptickproof.repeat=100` (RNF-02 atendida localmente, ~1 min); `run.json` + `-Ptickproof.replay`; JSON Schema publicado;
   job de estabilidade semanal (`stability.yml`).
 
 ## F3 — Cliente completo
@@ -52,9 +52,9 @@ flowchart LR
 - **Estado (2026-12-17):** EP-16 entregue (relatório HTML); EP-15 com a parte de servidor entregue (ferramentas `gui_*`,
   passos e condição `gui` em cenários, `crusher/gui.yaml` no GameTest). Também a GUI no cliente (`as: player`, screenshot da tela) e a checagem de sincronização cliente × servidor (EP-17).
   Evidências de falha completas: diff do que o mod mudou desde a última ação (pista `inert`) e contador de falhas
-  consecutivas. Uso em mods de outros repositórios (`craftaiInstallLocal`, `docs/instalacao.md`).
+  consecutivas. Uso em mods de outros repositórios (`tickproofInstallLocal`, `docs/instalacao.md`).
   Pendente: cenários com cliente em CI (critério de saída).
 
 ## F4 — Visual e ecossistema
 - [[EP-18 Golden Images]] · [[EP-19 API Pública de Inspetores]] · [[EP-20 Documentação e Comunidade]] · [[EP-21 Migração para 26.3]]
-- **Critério de saída (1.0):** validação com um mod de terceiros (R-10); nome final; documentação pública; API estável.
+- **Critério de saída (1.0):** validação com um mod de terceiros (R-10); nome final (✅ Tickproof, ADR-027); documentação pública; API estável.

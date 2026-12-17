@@ -4,7 +4,7 @@ feature: id-da-feature
 mod: modid
 status: rascunho
 cenarios: []
-tags: [craftai, tipo/spec]
+tags: [tickproof, tipo/spec]
 criado: {{date}}
 atualizado: {{date}}
 ---

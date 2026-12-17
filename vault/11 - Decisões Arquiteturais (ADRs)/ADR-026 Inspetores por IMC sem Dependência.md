@@ -3,7 +3,7 @@ tipo: adr
 id: ADR-026
 status: aceito
 decisoes_origem: []
-tags: [craftai, tipo/adr, status/aceito]
+tags: [tickproof, tipo/adr, status/aceito]
 criado: 2026-12-17
 atualizado: 2026-12-17
 relacionados: ["[[Inspeção de Mods de Terceiros]]", "[[EP-19 API Pública de Inspetores]]", "[[Descoberta e Ferramentas Dinâmicas]]"]
@@ -15,12 +15,12 @@ relacionados: ["[[Inspeção de Mods de Terceiros]]", "[[EP-19 API Pública de I
 Aceito (2026-12-17), aprovado pelo usuário após a implementação de validação no mod de exemplo.
 
 ## Contexto
-[[Inspeção de Mods de Terceiros]] previa uma API Java (`CraftAIInspectors.register(...)`) como dependência opcional.
+[[Inspeção de Mods de Terceiros]] previa uma API Java (`TickproofInspectors.register(...)`) como dependência opcional.
 Na prática, uma dependência "opcional" ainda exige o jar da API no classpath de compilação do mod, um artefato publicado
-e versionado, e cuidado para não carregar classes do CraftAI quando ele não está presente.
+e versionado, e cuidado para não carregar classes do Tickproof quando ele não está presente.
 
 ## Decisão
-O mod registra o inspetor por **InterModComms** (IMC do NeoForge), método `inspector`, para o mod `craftai_bridge`. A
+O mod registra o inspetor por **InterModComms** (IMC do NeoForge), método `inspector`, para o mod `tickproof_bridge`. A
 mensagem é um `Map` com tipos do JDK e do Minecraft apenas:
 - `blockEntity`: `BlockEntityType<?>` (ou o id `"modid:id"`);
 - `fields`: `Function<BlockEntity, Map<String, ?>>` (valores: números, booleanos, textos, enums, `ItemStack`, Map, List);
@@ -37,7 +37,7 @@ ferramentas MCP por mod ([[Descoberta e Ferramentas Dinâmicas]]).
 - **Só NBT**: zero esforço do autor, mas instável entre versões e sem semântica ("status", "receita atual").
 
 ## Consequências
-- O mod não depende do CraftAI; sem a ponte, o NeoForge descarta a mensagem (o jar publicado não muda).
+- O mod não depende do Tickproof; sem a ponte, o NeoForge descarta a mensagem (o jar publicado não muda).
 - O contrato é por nomes de chave (sem verificação do compilador): a ponte valida a mensagem e registra um aviso no log
   quando ela é inválida.
 - Ações de inspetor são ganchos de teste do próprio mod (ex.: `set_progress`); a ponte não executa código arbitrário

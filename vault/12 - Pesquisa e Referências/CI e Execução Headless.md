@@ -2,7 +2,7 @@
 tipo: referencia
 verificado_em: 2026-12-16
 confiabilidade: comunidade
-tags: [craftai, tipo/referencia]
+tags: [tickproof, tipo/referencia]
 relacionados: ["[[Regressão e CI]]", "[[Topologias de Execução]]"]
 ---
 
@@ -15,6 +15,6 @@ relacionados: ["[[Regressão e CI]]", "[[Topologias de Execução]]"]
 ## MC-Runtime-Test
 - **Fato:** GitHub Action que roda o cliente via HeadlessMC com Xvfb, suporta NeoForge e executa `/test runall` ao entrar no mundo; avisa que a descoberta de GameTest no Forge/NeoForge pode exigir ajustes ([Marketplace](https://github.com/marketplace/actions/mc-runtime-test)).
 
-## Uso no CraftAI
+## Uso no Tickproof
 - F2: regressão só de servidor → servidor dedicado, sem display.
 - F3+: passos de cliente em CI → HeadlessMC/MC-Runtime-Test como referência ou dependência.

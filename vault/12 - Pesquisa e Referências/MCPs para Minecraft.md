@@ -2,7 +2,7 @@
 tipo: referencia
 verificado_em: 2026-12-16
 confiabilidade: listagem
-tags: [craftai, tipo/referencia]
+tags: [tickproof, tipo/referencia]
 relacionados: ["[[Panorama de Soluções Existentes]]", "[[ADR-020 Construção do Zero com Foco em QA]]"]
 ---
 

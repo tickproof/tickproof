@@ -1,17 +1,17 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "urn:craftai:scenario:v1",
-  "title": "Cenário CraftAI v1",
-  "description": "Cenário declarativo de teste do CraftAI (vault: Modelo de Cenário). Posições são relativas à arena; y = 0 é o piso. Valide com scenario_validate (linha e caminho dos erros).",
+  "$id": "urn:tickproof:scenario:v1",
+  "title": "Cenário Tickproof v1",
+  "description": "Cenário declarativo de teste do Tickproof (vault: Modelo de Cenário). Posições são relativas à arena; y = 0 é o piso. Valide com scenario_validate (linha e caminho dos erros).",
   "type": "object",
   "required": [
-    "craftai",
+    "tickproof",
     "id",
     "steps"
   ],
   "additionalProperties": false,
   "properties": {
-    "craftai": {
+    "tickproof": {
       "const": 1,
       "description": "Versão do formato"
     },

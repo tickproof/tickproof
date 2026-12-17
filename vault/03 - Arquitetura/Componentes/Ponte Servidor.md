@@ -4,7 +4,7 @@ componente: bridge-server
 linguagem: Java 25 (mod NeoForge)
 fase_introducao: F0
 status: aceito
-tags: [craftai, tipo/componente, componente/ponte]
+tags: [tickproof, tipo/componente, componente/ponte]
 criado: 2026-12-16
 atualizado: 2026-12-16
 relacionados: ["[[Protocolo da Ponte]]", "[[Jogador Simulado]]", "[[Inspeção de Mods de Terceiros]]", "[[Controle de Tempo e Determinismo]]"]

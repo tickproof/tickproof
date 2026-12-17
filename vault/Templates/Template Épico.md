@@ -4,7 +4,7 @@ id: EP-XX
 fase: F0
 prioridade: 1
 status: backlog
-tags: [craftai, tipo/epico, fase/f0]
+tags: [tickproof, tipo/epico, fase/f0]
 criado: {{date}}
 relacionados: []
 ---

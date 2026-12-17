@@ -1,7 +1,7 @@
 ---
 tipo: visao
 status: aceito
-tags: [craftai, tipo/visao]
+tags: [tickproof, tipo/visao]
 criado: 2026-12-16
 atualizado: 2026-12-16
 relacionados: ["[[Visão do Produto]]", "[[Métricas de Sucesso]]"]
@@ -39,7 +39,7 @@ sequenceDiagram
 |---|---|---|
 | **Modder com agente** (primária) | Desenvolve mods NeoForge com Claude Code ou similar | Que o agente valide sozinho e gere regressão |
 | **Mantenedor de mod open source** | Recebe PRs e precisa evitar regressões | Suíte em CI que roda a cada PR |
-| **Contribuidor do CraftAI** | Desenvolvedor Java da comunidade | Arquitetura clara, API de extensão |
+| **Contribuidor do Tickproof** | Desenvolvedor Java da comunidade | Arquitetura clara, API de extensão |
 | **Autor de mod integrável** | Quer que seus blocos sejam testáveis por terceiros | API de inspetores ([[Inspeção de Mods de Terceiros]]) |
 
 Fora do público do MVP: autores de modpacks (KubeJS), usuários de Fabric/Forge, jogadores.

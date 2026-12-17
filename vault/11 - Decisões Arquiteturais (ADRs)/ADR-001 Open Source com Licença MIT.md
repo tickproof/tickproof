@@ -3,7 +3,7 @@ tipo: adr
 id: ADR-001
 status: aceito
 decisoes_origem: [D1, D31]
-tags: [craftai, tipo/adr, status/aceito]
+tags: [tickproof, tipo/adr, status/aceito]
 criado: 2026-12-16
 atualizado: 2026-12-16
 relacionados: ["[[Visão do Produto]]", "[[Problema e Público-alvo]]", "[[ADR-017 Distribuição via Plugin Gradle e Skills]]"]
@@ -15,7 +15,7 @@ relacionados: ["[[Visão do Produto]]", "[[Problema e Público-alvo]]", "[[ADR-0
 Aceito (2026-12-16)
 
 ## Contexto
-O CraftAI nasce de uma dor pessoal (validação manual de mods), mas a mesma dor atinge qualquer modder que usa agentes de IA. O ecossistema NeoForge é majoritariamente open source, e ferramentas de desenvolvimento ganham adoção por serem abertas e gratuitas.
+O Tickproof nasce de uma dor pessoal (validação manual de mods), mas a mesma dor atinge qualquer modder que usa agentes de IA. O ecossistema NeoForge é majoritariamente open source, e ferramentas de desenvolvimento ganham adoção por serem abertas e gratuitas.
 
 ## Decisão
 O projeto é **open source desde o primeiro commit**, sob licença **MIT**.

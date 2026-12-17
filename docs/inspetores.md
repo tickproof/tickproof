@@ -1,15 +1,15 @@
-# Inspetores semânticos: expondo o estado do seu mod ao CraftAI
+# Inspetores semânticos: expondo o estado do seu mod ao Tickproof
 
-Sem nada a fazer, o CraftAI já enxerga capabilities (itens, energia, fluidos) e o NBT dos block entities. Um **inspetor**
+Sem nada a fazer, o Tickproof já enxerga capabilities (itens, energia, fluidos) e o NBT dos block entities. Um **inspetor**
 dá ao agente campos com nome e significado (`status`, `progress`, `recipe`...) e ganchos de teste (ações), estáveis
 entre versões. Decisão: ADR-026 (no Vault).
 
-O registro é por IMC: **o mod não depende do CraftAI** (nem em compilação). Sem a ponte instalada, a mensagem é
+O registro é por IMC: **o mod não depende do Tickproof** (nem em compilação). Sem a ponte instalada, a mensagem é
 descartada e nada muda no jar publicado.
 
 ```java
 // No construtor do mod:
-modBus.addListener(InterModEnqueueEvent.class, e -> InterModComms.sendTo("craftai_bridge", "inspector", () -> Map.of(
+modBus.addListener(InterModEnqueueEvent.class, e -> InterModComms.sendTo("tickproof_bridge", "inspector", () -> Map.of(
         "blockEntity", ModBlockEntities.CRUSHER.get(),               // BlockEntityType<?> ou "modid:id"
         "fields", (Function<BlockEntity, Map<String, ?>>) be -> {
             var c = (CrusherBlockEntity) be;
@@ -29,11 +29,11 @@ modBus.addListener(InterModEnqueueEvent.class, e -> InterModComms.sendTo("crafta
 - Exceção lançada numa ação vira erro para o agente com a mensagem (útil para validar argumentos).
 - Campos e ações rodam na thread do servidor.
 
-Exemplo completo: `example-mod/src/main/java/dev/craftai/example/CraftAIInspectors.java`.
+Exemplo completo: `example-mod/src/main/java/io/github/tickproof/example/TickproofInspectors.java`.
 
 ## O que o agente ganha
 - `inspect` traz `inspector: {mod, fields, actions}`.
 - `check_conditions` e cenários aceitam `{inspector: {pos, field: progress, min: 9, max: 11}}` ou
   `{inspector: {pos, field: status, equals: processing}}`.
 - `inspector_action {pos, action, args}` (ferramenta) e o passo de cenário `inspector_action: {pos, action, args}`.
-  Cenário de exemplo: `example-mod/src/craftai/scenarios/crusher/inspector.yaml`.
+  Cenário de exemplo: `example-mod/src/tickproof/scenarios/crusher/inspector.yaml`.

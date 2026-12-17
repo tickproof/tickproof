@@ -1,7 +1,7 @@
 ---
 tipo: moc
 status: vivo
-tags: [craftai, tipo/moc, tipo/backlog]
+tags: [tickproof, tipo/moc, tipo/backlog]
 criado: 2026-12-16
 atualizado: 2026-12-16
 relacionados: ["[[Roadmap]]", "[[Requisitos Funcionais]]"]
@@ -51,6 +51,6 @@ flowchart LR
 ```
 
 ## Itens soltos (ainda sem épico)
-- [ ] Escolher o nome final (checar Modrinth, CurseForge, GitHub) → EP-20
+- [x] Escolher o nome final → Tickproof ([[ADR-027 Nome Tickproof e Namespace io.github.tickproof]])
 - [ ] Escolher o mod de terceiros para validação antes da 1.0 → EP-20
 - [ ] Decidir Gradle Tooling API × CLI no [[Servidor MCP]] → EP-03

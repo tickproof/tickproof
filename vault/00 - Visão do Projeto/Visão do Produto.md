@@ -1,7 +1,7 @@
 ---
 tipo: visao
 status: aceito
-tags: [craftai, tipo/visao]
+tags: [tickproof, tipo/visao]
 criado: 2026-12-16
 atualizado: 2026-12-16
 relacionados: ["[[Problema e Público-alvo]]", "[[Posicionamento e Diferenciais]]", "[[Escopo do MVP]]"]
@@ -9,10 +9,10 @@ relacionados: ["[[Problema e Público-alvo]]", "[[Posicionamento e Diferenciais]
 
 # Visão do Produto
 
-> **CraftAI** (codinome provisório) é um **framework open source de QA automatizado para mods NeoForge**, que permite a agentes de IA explorar uma instância real do Minecraft e transformar o que validaram em **testes de regressão determinísticos**, executáveis sem IA, inclusive em CI.
+> **Tickproof** é um **framework open source de QA automatizado para mods NeoForge**, que permite a agentes de IA explorar uma instância real do Minecraft e transformar o que validaram em **testes de regressão determinísticos**, executáveis sem IA, inclusive em CI.
 
 ## Declaração de visão
-Para **desenvolvedores de mods NeoForge que usam agentes de IA**, que hoje precisam abrir o jogo e testar manualmente cada mudança, o CraftAI é um **framework de QA** que fecha o ciclo de validação dentro do fluxo do agente. Diferente dos MCPs de Minecraft existentes, que só expõem controle do jogo, o CraftAI produz **testes de regressão reutilizáveis, evidências diagnósticas e rastreabilidade até a especificação**.
+Para **desenvolvedores de mods NeoForge que usam agentes de IA**, que hoje precisam abrir o jogo e testar manualmente cada mudança, o Tickproof é um **framework de QA** que fecha o ciclo de validação dentro do fluxo do agente. Diferente dos MCPs de Minecraft existentes, que só expõem controle do jogo, o Tickproof produz **testes de regressão reutilizáveis, evidências diagnósticas e rastreabilidade até a especificação**.
 
 ## O que o produto é
 - Um **mod-ponte** (servidor e cliente) que expõe o jogo de forma segura e determinística.
@@ -22,19 +22,19 @@ Para **desenvolvedores de mods NeoForge que usam agentes de IA**, que hoje preci
 
 ## O que o produto não é
 - Não é um bot que "joga" Minecraft nem um agente autônomo de gameplay.
-- Não é um editor de código: quem corrige é o agente ([[ADR-014 CraftAI Não Altera Código-fonte|ADR-014]]).
+- Não é um editor de código: quem corrige é o agente ([[ADR-014 Tickproof Não Altera Código-fonte|ADR-014]]).
 - Não é um substituto de testes unitários (JUnit) para lógica pura.
 
 ## Ciclo que o produto habilita
 ```mermaid
 flowchart LR
-    P[Planejar<br/>agente] --> E[Executar<br/>CraftAI]
-    E --> O[Observar<br/>CraftAI]
-    O --> V[Validar<br/>CraftAI]
+    P[Planejar<br/>agente] --> E[Executar<br/>Tickproof]
+    E --> O[Observar<br/>Tickproof]
+    O --> V[Validar<br/>Tickproof]
     V -->|passou| G[Gravar como regressão]
     V -->|falhou| D[Diagnosticar<br/>agente + evidências]
     D --> C[Corrigir<br/>agente]
-    C --> R[Reexecutar<br/>CraftAI]
+    C --> R[Reexecutar<br/>Tickproof]
     R --> V
 ```
 Detalhes em [[Ciclo Agêntico e Responsabilidades]].

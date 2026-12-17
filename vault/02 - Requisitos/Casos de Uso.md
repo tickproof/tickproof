@@ -1,7 +1,7 @@
 ---
 tipo: casos-de-uso
 status: aceito
-tags: [craftai, tipo/requisito]
+tags: [tickproof, tipo/requisito]
 criado: 2026-12-16
 atualizado: 2026-12-16
 relacionados: ["[[MOC Requisitos]]", "[[Fluxos de Execução]]", "[[Mod de Exemplo]]"]
@@ -22,8 +22,8 @@ Cenário de referência: a **máquina de processamento** do [[Mod de Exemplo]] (
 
 ## UC-02 — Gerar um teste de regressão a partir da exploração
 **Ator:** agente; **aprovador:** desenvolvedor.
-1. O agente pede ao CraftAI o rascunho da sessão (RF-29).
-2. O CraftAI devolve um cenário com os passos gravados e a arena (passos ou .nbt, RF-30).
+1. O agente pede ao Tickproof o rascunho da sessão (RF-29).
+2. O Tickproof devolve um cenário com os passos gravados e a arena (passos ou .nbt, RF-30).
 3. O agente transforma observações em asserções tipadas e vincula às regras da spec (RF-28, RF-32).
 4. O agente executa o rascunho em instância limpa e headless (RF-26).
 5. O desenvolvedor revisa e aprova; o manifesto é atualizado (RF-31).
@@ -34,12 +34,12 @@ Cenário de referência: a **máquina de processamento** do [[Mod de Exemplo]] (
 ## UC-04 — Diagnosticar uma falha
 **Ator:** agente.
 1. A execução falha numa asserção.
-2. O CraftAI monta o pacote de evidências (RF-25): passo, esperado × obtido, snapshot da região, logs do intervalo, exceções, screenshot.
+2. O Tickproof monta o pacote de evidências (RF-25): passo, esperado × obtido, snapshot da região, logs do intervalo, exceções, screenshot.
 3. O agente formula hipóteses, corrige o código e reexecuta.
 4. Após 3 falhas na mesma asserção, o agente para e entrega o diagnóstico ao desenvolvedor ([[Limites de Iteração e Escalonamento]]).
 
 ## UC-05 — Validar um problema visual
 **Ator:** agente. 1. Coloca o bloco nos estados relevantes. 2. Consulta blockstate e modelo resolvido (introspecção). 3. Captura screenshots com câmera posicionada. 4. Avalia visualmente (exploração) e registra evidência. 5. Na F4, a cena vira golden image ([[Validação Visual]]).
 
-## UC-06 — Instalar o CraftAI num mod existente
+## UC-06 — Instalar o Tickproof num mod existente
 **Ator:** desenvolvedor. 1. Adiciona o plugin Gradle. 2. Registra o servidor MCP no agente (`claude mcp add ...`). 3. Instala as skills. 4. Pede ao agente o primeiro teste ([[Plugin Gradle]], [[Pacote de Skills para Agentes]]).

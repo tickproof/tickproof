@@ -25,13 +25,13 @@ jobs:
       - name: Regressão repetida
         run: |
           chmod +x gradlew
-          ./gradlew :example-mod:craftaiTest -Pcraftai.includeUnapproved=true -Pcraftai.repeat=${{ inputs.repeat || '100' }} --console=plain
+          ./gradlew :example-mod:tickproofTest -Ptickproof.includeUnapproved=true -Ptickproof.repeat=${{ inputs.repeat || '100' }} --console=plain
       - name: Publicar relatório
         if: always()
         uses: actions/upload-artifact@v4
         with:
           name: stability-report
           path: |
-            example-mod/build/craftai/gametest/
-            example-mod/run/craftai/gametest/crash-reports/
+            example-mod/build/tickproof/gametest/
+            example-mod/run/tickproof/gametest/crash-reports/
           if-no-files-found: ignore

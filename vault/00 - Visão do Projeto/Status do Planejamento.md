@@ -1,7 +1,7 @@
 ---
 tipo: status
 status: vivo
-tags: [craftai, tipo/status]
+tags: [tickproof, tipo/status]
 criado: 2026-12-16
 atualizado: 2026-12-17
 relacionados: ["[[Índice de ADRs]]", "[[Registro de Riscos]]"]
@@ -30,7 +30,7 @@ Nota viva: registra o estado das decisões, das dúvidas em aberto e dos critér
 | D19 | Controle de tempo | [[ADR-011 Controle de Tempo Determinístico]] |
 | D20, D22, D23 | Cenários declarativos sobre GameTest | [[ADR-012 Cenários Declarativos sobre GameTest Nativo]] |
 | D21 | IA não reprova regressão | [[ADR-013 IA Não Reprova Regressão]] |
-| D24, D27 | CraftAI não altera código; limite de 3 iterações | [[ADR-014 CraftAI Não Altera Código-fonte]] |
+| D24, D27 | Tickproof não altera código; limite de 3 iterações | [[ADR-014 Tickproof Não Altera Código-fonte]] |
 | D25 | Testes aprovados travados | [[ADR-015 Trava de Testes Aprovados]] |
 | D26 | Specs de feature | [[ADR-016 Specs de Feature como Fonte da Verdade]] |
 | D28, D29 | Plugin Gradle + skills | [[ADR-017 Distribuição via Plugin Gradle e Skills]] |
@@ -38,7 +38,7 @@ Nota viva: registra o estado das decisões, das dúvidas em aberto e dos critér
 | D32 | Isolamento | [[ADR-019 Isolamento e Segurança da Ponte]] |
 | D33 | Do zero, foco em QA | [[ADR-020 Construção do Zero com Foco em QA]] |
 | D34 | Mod de exemplo como piloto | [[ADR-021 Mod de Exemplo como Piloto]] |
-| D35 | Nome provisório | (pendente abaixo) |
+| D35 | Nome final: Tickproof (namespace `io.github.tickproof`) | [[ADR-027 Nome Tickproof e Namespace io.github.tickproof]] |
 | D36 | Screenshot já em F1 | [[ADR-022 Screenshot Antecipada no Roadmap]] |
 | D37–D39 | Vault em pt-BR, em `vault/`; backlog com histórias em F0–F2 | Este Vault |
 | D40 | Protocolo da ponte: JSON-RPC 2.0 sobre WebSocket localhost | [[ADR-023 Protocolo JSON-RPC sobre WebSocket]] |
@@ -50,15 +50,15 @@ Nota viva: registra o estado das decisões, das dúvidas em aberto e dos critér
 - [x] Formato dos cenários → [[ADR-024 Cenários em YAML com JSON Schema]] (aceito em 2026-12-16)
 - [x] Captura de arena → [[ADR-025 Captura de Arena a partir da Exploração]] (aceito em 2026-12-16)
 - [x] Inspetores por IMC sem dependência → [[ADR-026 Inspetores por IMC sem Dependência]] (aceito em 2026-12-17)
-- [ ] Nome final do produto, com checagem de conflitos em Modrinth, CurseForge e GitHub (F4)
-- [ ] Qual mod de terceiros usar na validação antes da 1.0 (R-10) — candidato: MysticRealm, do usuário (já configurado com o CraftAI em 2026-12-17)
+- [x] Nome final do produto → [[ADR-027 Nome Tickproof e Namespace io.github.tickproof]] (aceito em 2026-12-17)
+- [ ] Qual mod de terceiros usar na validação antes da 1.0 (R-10) — candidato: MysticRealm, do usuário (já configurado com o Tickproof em 2026-12-17)
 
 ## Dúvidas em aberto
 - [ ] Exemplos reais de bugs do usuário (não fornecidos; enriqueceriam [[Casos de Uso]]).
-- [x] Tempos reais de inicialização via Gradle em 26.1 — servidor dedicado pronto em ~13 s com o build em cache (`instance_start`, medido em 2026-12-17); a regressão completa (`craftaiTest`, 11 testes) leva ~40 s de ponta a ponta.
+- [x] Tempos reais de inicialização via Gradle em 26.1 — servidor dedicado pronto em ~13 s com o build em cache (`instance_start`, medido em 2026-12-17); a regressão completa (`tickproofTest`, 11 testes) leva ~40 s de ponta a ponta.
 - [x] Interação de `/tick freeze` com o executor de GameTest — não há conflito: o tick do cenário acompanha o `gameTime` (idempotente por tick); ao vivo, com o jogo congelado, o runner avança por step exato; no servidor de GameTest o tempo corre normal. Ver [[Modelo de Cenário]].
-- [x] Schema exato de `test_instance`/`test_environment` na 26.1 — resolvido com tipo próprio `craftai:scenario` registrado em código, sem datapack. Ver [[Integração com GameTest Nativo]].
-- [x] Como passar screenshots ao agente com menor custo de tokens — os dois: `screenshot` grava o PNG em `run/craftai/evidence/screenshots/` e devolve inline por padrão (`inline: false` só devolve o caminho).
+- [x] Schema exato de `test_instance`/`test_environment` na 26.1 — resolvido com tipo próprio `tickproof:scenario` registrado em código, sem datapack. Ver [[Integração com GameTest Nativo]].
+- [x] Como passar screenshots ao agente com menor custo de tokens — os dois: `screenshot` grava o PNG em `run/tickproof/evidence/screenshots/` e devolve inline por padrão (`inline: false` só devolve o caminho).
 - [x] Biblioteca WebSocket dentro do jogo — `java.net.http.WebSocket` do JDK (cliente, no jogo), sem dependência extra; o servidor MCP usa Java-WebSocket.
 
 ## Critérios de conclusão do planejamento

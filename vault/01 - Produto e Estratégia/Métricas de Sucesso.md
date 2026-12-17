@@ -1,7 +1,7 @@
 ---
 tipo: metricas
 status: aceito
-tags: [craftai, tipo/metricas]
+tags: [tickproof, tipo/metricas]
 criado: 2026-12-16
 atualizado: 2026-12-17
 relacionados: ["[[Escopo do MVP]]", "[[Requisitos Não Funcionais]]"]

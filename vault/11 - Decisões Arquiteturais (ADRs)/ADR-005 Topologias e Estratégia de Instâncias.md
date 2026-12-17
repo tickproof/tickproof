@@ -3,7 +3,7 @@ tipo: adr
 id: ADR-005
 status: aceito
 decisoes_origem: [D6, D15]
-tags: [craftai, tipo/adr, status/aceito]
+tags: [tickproof, tipo/adr, status/aceito]
 criado: 2026-12-16
 atualizado: 2026-12-16
 relacionados: ["[[Topologias de Execução]]", "[[Ciclo de Vida de Instâncias]]"]

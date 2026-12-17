@@ -3,7 +3,7 @@ tipo: adr
 id: ADR-023
 status: aceito
 decisoes_origem: [D40]
-tags: [craftai, tipo/adr, status/aceito]
+tags: [tickproof, tipo/adr, status/aceito]
 criado: 2026-12-16
 atualizado: 2026-12-16
 relacionados: ["[[Protocolo da Ponte]]", "[[EP-02 Protocolo da Ponte]]"]
@@ -30,7 +30,7 @@ O servidor MCP (externo) precisa conversar com duas pontes (servidor e cliente d
 
 ## Emenda de implementação (2026-12-16)
 Mantida a decisão (JSON-RPC 2.0 sobre WebSocket em loopback com token), com a **direção invertida**: o **servidor MCP
-hospeda** o WebSocket (porta efêmera) e a ponte conecta como cliente, enviando o token no header `X-CraftAI-Token` e
+hospeda** o WebSocket (porta efêmera) e a ponte conecta como cliente, enviando o token no header `X-Tickproof-Token` e
 novamente em `bridge.hello`. Motivos: o jogo não abre porta (menor superfície), dispensa o callback de porta e a ponte
 não precisa de biblioteca extra (usa `java.net.http.WebSocket` do JDK). Uma conexão por processo de jogo; a ponte encerra
 o jogo se a conexão cair (instância órfã). Detalhes em [[Protocolo da Ponte]].

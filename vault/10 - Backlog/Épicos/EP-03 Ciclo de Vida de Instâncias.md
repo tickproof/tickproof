@@ -4,7 +4,7 @@ id: EP-03
 fase: F0
 prioridade: 3
 status: backlog
-tags: [craftai, tipo/epico, fase/f0]
+tags: [tickproof, tipo/epico, fase/f0]
 criado: 2026-12-16
 atualizado: 2026-12-16
 ---
@@ -33,7 +33,7 @@ RF-01 a RF-05, RNF-01, RNF-08
 - [x] Encerramento gracioso com timeout e, depois, forçado (árvore de processos).
 
 ### HS-03.4 — Como agente, quero abrir um mundo de teste pronto
-- [x] `world_open` cria ou abre mundo superflat de teste em `run/craftai/client/saves/` (servidor: mundo efêmero recriado a cada `instance_start`) ([[Isolamento de Mundos]]).
+- [x] `world_open` cria ou abre mundo superflat de teste em `run/tickproof/client/saves/` (servidor: mundo efêmero recriado a cada `instance_start`) ([[Isolamento de Mundos]]).
 
 ### HS-03.5 — Como desenvolvedor, quero medir o tempo de inicialização (spike)
 - [ ] Medição documentada em [[Requisitos Não Funcionais]] (RNF-01 calibrado). *(medido: servidor dedicado pronto em 12–20 s com build incremental; restart ~17 s)*

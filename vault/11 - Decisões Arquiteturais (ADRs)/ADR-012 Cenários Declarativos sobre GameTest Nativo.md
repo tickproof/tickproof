@@ -3,7 +3,7 @@ tipo: adr
 id: ADR-012
 status: aceito
 decisoes_origem: [D20, D22, D23]
-tags: [craftai, tipo/adr, status/aceito]
+tags: [tickproof, tipo/adr, status/aceito]
 criado: 2026-12-16
 atualizado: 2026-12-16
 relacionados: ["[[Modelo de Cenário]]", "[[Integração com GameTest Nativo]]", "[[Arenas e Structure Templates]]", "[[Runner de Cenários]]"]
@@ -20,8 +20,8 @@ Aceito (2026-12-16)
 - Escrever um GameTest Java para cada teste exige compilar e gera código menos revisável.
 
 ## Decisão
-1. Um **cenário CraftAI** é um arquivo declarativo (formato em [[ADR-024 Cenários em YAML com JSON Schema]]) executado como **test instance nativo**, que aponta para uma **função intérprete genérica** do CraftAI.
-2. Passos que exigem cliente (screenshot, GUI) rodam no **runner de cliente** do CraftAI, fora do GameTest de servidor.
+1. Um **cenário Tickproof** é um arquivo declarativo (formato em [[ADR-024 Cenários em YAML com JSON Schema]]) executado como **test instance nativo**, que aponta para uma **função intérprete genérica** do Tickproof.
+2. Passos que exigem cliente (screenshot, GUI) rodam no **runner de cliente** do Tickproof, fora do GameTest de servidor.
 3. **Java GameTest** continua disponível como escape hatch para casos que o formato não cobre.
 4. **Arenas:** setup simples por passos declarativos; montagens complexas como **structure templates (.nbt)** capturados da exploração.
 5. Cenários, estruturas e manifestos ficam **no repositório do mod**, num source set de teste, e são revisados em PR.

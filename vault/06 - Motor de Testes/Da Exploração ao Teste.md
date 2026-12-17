@@ -1,7 +1,7 @@
 ---
 tipo: testes
 status: proposto
-tags: [craftai, tipo/testes]
+tags: [tickproof, tipo/testes]
 criado: 2026-12-16
 atualizado: 2026-12-16
 relacionados: ["[[ADR-003 Modos Exploratório e Regressão]]", "[[EP-12 Da Exploração ao Teste]]", "[[Arenas e Structure Templates]]"]
@@ -9,7 +9,7 @@ relacionados: ["[[ADR-003 Modos Exploratório e Regressão]]", "[[EP-12 Da Explo
 
 # Da Exploração ao Teste
 
-O mecanismo que diferencia o CraftAI ([[ADR-003 Modos Exploratório e Regressão]]).
+O mecanismo que diferencia o Tickproof ([[ADR-003 Modos Exploratório e Regressão]]).
 
 ## Pipeline
 ```mermaid
@@ -27,7 +27,7 @@ flowchart LR
 
 ## Implementação (2026-12-16)
 Ferramentas `recording_start`, `recording_stop` e `recording_to_draft` (classes `SessionRecorder` e `DraftGenerator` do
-servidor MCP). O trace fica em `run/craftai/sessions/<id>/trace.jsonl` com argumentos completos e resultado de cada
+servidor MCP). O trace fica em `run/tickproof/sessions/<id>/trace.jsonl` com argumentos completos e resultado de cada
 chamada, inclusive dentro de `batch_execute` e através de reinícios. Validado de ponta a ponta: uma exploração da R1 do
 triturador virou rascunho válido que passou em `scenario_run` na primeira execução.
 

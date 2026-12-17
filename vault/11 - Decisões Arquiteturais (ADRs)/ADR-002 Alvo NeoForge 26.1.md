@@ -3,7 +3,7 @@ tipo: adr
 id: ADR-002
 status: aceito
 decisoes_origem: [D2, D8]
-tags: [craftai, tipo/adr, status/aceito]
+tags: [tickproof, tipo/adr, status/aceito]
 criado: 2026-12-16
 atualizado: 2026-12-16
 relacionados: ["[[Base Técnica NeoForge 26.1]]", "[[EP-21 Migração para 26.3]]"]

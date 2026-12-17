@@ -2,7 +2,7 @@
 tipo: referencia
 verificado_em: 2026-12-16
 confiabilidade: oficial
-tags: [craftai, tipo/referencia]
+tags: [tickproof, tipo/referencia]
 relacionados: ["[[Integração com GameTest Nativo]]", "[[Base Técnica NeoForge 26.1]]"]
 ---
 

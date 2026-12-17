@@ -1,7 +1,7 @@
 ---
 tipo: integracao
 status: aceito
-tags: [craftai, tipo/integracao]
+tags: [tickproof, tipo/integracao]
 criado: 2026-12-16
 atualizado: 2026-12-16
 relacionados: ["[[ADR-011 Controle de Tempo Determinístico]]", "[[Registro de Riscos]]"]

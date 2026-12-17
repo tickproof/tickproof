@@ -3,7 +3,7 @@ tipo: adr
 id: ADR-024
 status: aceito
 decisoes_origem: [D41]
-tags: [craftai, tipo/adr, status/aceito]
+tags: [tickproof, tipo/adr, status/aceito]
 criado: 2026-12-16
 atualizado: 2026-12-16
 relacionados: ["[[Modelo de Cenário]]", "[[EP-10 Formato de Cenário e Intérprete GameTest]]"]

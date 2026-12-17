@@ -1,7 +1,7 @@
 ---
 tipo: testes
 status: proposto
-tags: [craftai, tipo/testes]
+tags: [tickproof, tipo/testes]
 criado: 2026-12-16
 atualizado: 2026-12-16
 relacionados: ["[[ADR-012 Cenários Declarativos sobre GameTest Nativo]]", "[[Runner de Cenários]]", "[[GameTest e Testframeworks]]"]
@@ -14,16 +14,16 @@ relacionados: ["[[ADR-012 Cenários Declarativos sobre GameTest Nativo]]", "[[Ru
 flowchart LR
     Y[cenário .yaml] -->|plugin/runner gera| TI[test_instance JSON]
     Y -->|environment| TE[test_environment JSON]
-    TI -->|function| F[craftai:interpreter<br/>função registrada]
+    TI -->|function| F[tickproof:interpreter<br/>função registrada]
     TI -->|structure| S[arena .nbt ou vazia]
     F -->|lê o cenário pelo id| Y
     F -->|executa sobre| H[GameTestHelper]
 ```
 
-1. O runner registra **uma função de teste genérica** (`craftai:interpreter`).
+1. O runner registra **uma função de teste genérica** (`tickproof:interpreter`).
 2. Para cada cenário aprovado, um `test_instance` é gerado (em tempo de build pelo [[Plugin Gradle]] ou em tempo de carga por um datapack dinâmico — **a decidir no spike**) apontando para essa função, com o id do cenário como parâmetro.
 3. O ambiente do cenário vira um `test_environment`.
-4. O comando `/test` e o servidor de GameTest executam tudo sem saber que é CraftAI.
+4. O comando `/test` e o servidor de GameTest executam tudo sem saber que é Tickproof.
 
 ## Fatos e hipóteses
 - **Fato:** `test_instance` e `test_environment` são registries de datapack desde 25w03a; schema mudou em 25w04a e 25w44a ([docs NeoForge](https://docs.neoforged.net/docs/misc/gametest)).
@@ -37,12 +37,12 @@ flowchart LR
 
 ## Resultado do spike (como ficou implementado)
 As hipóteses foram resolvidas de um jeito mais simples que o desenho original: **sem datapack e sem função genérica**.
-- **Tipo de test instance próprio:** a ponte registra `craftai:scenario` em `Registries.TEST_INSTANCE_TYPE`
+- **Tipo de test instance próprio:** a ponte registra `tickproof:scenario` em `Registries.TEST_INSTANCE_TYPE`
   (`ScenarioTestInstance extends GameTestInstance`, codec com o JSON do cenário + `TestData`). A parametrização por
   instância vem de graça: cada instância carrega o próprio cenário.
 - **Registro em tempo de carga:** no `RegisterGameTestsEvent` (barramento do mod), a ponte lê os JSON compilados pelo
-  [[Plugin Gradle]] (`-Dcraftai.scenarios=<dir>`), registra o ambiente `craftai:default` e uma instância por cenário.
-- **Arenas sem .nbt:** `craftai:arena/XxYxZ` é criada em memória (`StructureTemplateManager.getOrCreate` + `load` de um
+  [[Plugin Gradle]] (`-Dtickproof.scenarios=<dir>`), registra o ambiente `tickproof:default` e uma instância por cenário.
+- **Arenas sem .nbt:** `tickproof:arena/XxYxZ` é criada em memória (`StructureTemplateManager.getOrCreate` + `load` de um
   `CompoundTag`), com piso de smooth stone. Cenários com `arena.structure` usam a .nbt do mod.
 - **Execução:** `onEachTick` chama o mesmo intérprete do modo ao vivo (`ScenarioExecution`); `succeed()`/`fail(Component)`
   com a mensagem esperado × obtido.

@@ -4,7 +4,7 @@ id: EP-20
 fase: F4
 prioridade: 20
 status: backlog
-tags: [craftai, tipo/epico, fase/f4]
+tags: [tickproof, tipo/epico, fase/f4]
 criado: 2026-12-16
 atualizado: 2026-12-16
 ---

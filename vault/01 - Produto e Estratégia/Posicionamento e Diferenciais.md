@@ -1,7 +1,7 @@
 ---
 tipo: estrategia
 status: aceito
-tags: [craftai, tipo/estrategia]
+tags: [tickproof, tipo/estrategia]
 criado: 2026-12-16
 atualizado: 2026-12-16
 relacionados: ["[[Panorama de Soluções Existentes]]", "[[ADR-020 Construção do Zero com Foco em QA]]"]
@@ -14,8 +14,8 @@ relacionados: ["[[Panorama de Soluções Existentes]]", "[[ADR-020 Construção 
 - **Frameworks de teste existem, mas sem IA e com pouca cobertura de cliente no NeoForge:** GameTest vanilla, testframework do NeoForge, client gametest do Fabric, PackTest ([[GameTest e Testframeworks]]).
 - **Ninguém liga as duas coisas.**
 
-## Diferenciais do CraftAI
-| Diferencial | Existentes (MCP) | Existentes (testes) | CraftAI |
+## Diferenciais do Tickproof
+| Diferencial | Existentes (MCP) | Existentes (testes) | Tickproof |
 |---|---|---|---|
 | Agente controla o jogo | ✅ | ❌ | ✅ |
 | Sobrevive a reinícios do jogo (MCP externo) | ❌ | — | ✅ |
@@ -29,7 +29,7 @@ relacionados: ["[[Panorama de Soluções Existentes]]", "[[ADR-020 Construção 
 | Pacote de evidências e relatórios para agente e CI | ❌ | parcial | ✅ |
 
 ## Frase de posicionamento
-"O CraftAI não é mais um MCP para Minecraft: é o **ciclo de QA** que faltava entre o agente que escreve o mod e o jogo que precisa provar que funciona."
+"O Tickproof não é mais um MCP para Minecraft: é o **ciclo de QA** que faltava entre o agente que escreve o mod e o jogo que precisa provar que funciona."
 
 ## Estratégia de adoção
 1. Resolver o próprio fluxo do autor com o [[Mod de Exemplo]].

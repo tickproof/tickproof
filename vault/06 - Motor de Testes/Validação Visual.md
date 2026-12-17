@@ -1,7 +1,7 @@
 ---
 tipo: testes
 status: proposto
-tags: [craftai, tipo/testes]
+tags: [tickproof, tipo/testes]
 criado: 2026-12-16
 atualizado: 2026-12-16
 relacionados: ["[[ADR-009 Validação Visual Combinada por Modo]]", "[[EP-07 Ponte Cliente Mínima e Screenshot]]", "[[EP-18 Golden Images]]"]

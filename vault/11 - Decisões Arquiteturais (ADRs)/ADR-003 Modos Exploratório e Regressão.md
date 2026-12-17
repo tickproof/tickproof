@@ -3,7 +3,7 @@ tipo: adr
 id: ADR-003
 status: aceito
 decisoes_origem: [D4]
-tags: [craftai, tipo/adr, status/aceito]
+tags: [tickproof, tipo/adr, status/aceito]
 criado: 2026-12-16
 atualizado: 2026-12-16
 relacionados: ["[[Modos de Uso (Exploratório x Regressão)]]", "[[Da Exploração ao Teste]]"]
@@ -18,7 +18,7 @@ Aceito (2026-12-16)
 Um agente controlando uma instância viva é flexível, mas lento, caro em tokens e não determinístico. Testes de regressão precisam ser rápidos, repetíveis e executáveis **sem IA** (inclusive em CI). O usuário não escreve testes hoje (D5), então o primeiro teste precisa sair quase de graça.
 
 ## Decisão
-O CraftAI tem **dois modos de primeira classe**:
+O Tickproof tem **dois modos de primeira classe**:
 1. **Exploratório:** o agente dirige uma instância persistente via MCP para investigar e validar uma mudança.
 2. **Regressão:** cenários determinísticos, headless, executáveis sem IA.
 

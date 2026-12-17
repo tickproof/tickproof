@@ -4,7 +4,7 @@ componente: nome
 linguagem: Java
 fase_introducao: F0
 status: proposto
-tags: [craftai, tipo/componente]
+tags: [tickproof, tipo/componente]
 criado: {{date}}
 relacionados: []
 ---

@@ -5,7 +5,7 @@ categoria: funcional
 prioridade: must
 fase: F1
 status: proposto
-tags: [craftai, tipo/requisito]
+tags: [tickproof, tipo/requisito]
 criado: {{date}}
 relacionados: []
 ---

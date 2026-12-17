@@ -1,7 +1,7 @@
 ---
 tipo: testes
 status: aceito
-tags: [craftai, tipo/testes, fase/f2]
+tags: [tickproof, tipo/testes, fase/f2]
 criado: 2026-12-16
 atualizado: 2026-12-17
 relacionados: ["[[ADR-012 Cenários Declarativos sobre GameTest Nativo]]", "[[ADR-024 Cenários em YAML com JSON Schema]]", "[[Asserções Tipadas]]", "[[Runner de Cenários]]", "[[Proteção de Testes Aprovados]]"]
@@ -17,28 +17,28 @@ código tem precedência em caso de divergência.
 > **Validação × schema (ADR-024):** a autoridade é o validador em código (`ScenarioCompiler`), que dá linha, caminho e
 > sugestão e checa o que um schema não expressa (ids, variáveis de `parameters`, limites). O JSON Schema é **gerado** do
 > mesmo `ScenarioFormat` (`ScenarioSchema`) e publicado em `docs/schema/scenario-v1.schema.json` (um teste acusa se ficar
-> desatualizado; regrave com `./gradlew :scenario-model:test -Pcraftai.updateSchema=true`), no Resource
-> `craftai://scenario-schema` e na ferramenta `scenario_schema`. No VS Code (extensão YAML), associe-o aos cenários com
-> `"yaml.schemas": {"<caminho>/scenario-v1.schema.json": "**/src/craftai/scenarios/**/*.yaml"}`.
+> desatualizado; regrave com `./gradlew :scenario-model:test -Ptickproof.updateSchema=true`), no Resource
+> `tickproof://scenario-schema` e na ferramenta `scenario_schema`. No VS Code (extensão YAML), associe-o aos cenários com
+> `"yaml.schemas": {"<caminho>/scenario-v1.schema.json": "**/src/tickproof/scenarios/**/*.yaml"}`.
 
 ## Onde ficam
 ```
-<mod>/src/craftai/
+<mod>/src/tickproof/
 ├── scenarios/            # um .yaml por cenário (subpastas livres); _drafts/ = rascunhos (não vão para o jogo)
-└── manifest.json         # aprovados (ADR-015); gerado por ./gradlew craftaiApprove
+└── manifest.json         # aprovados (ADR-015); gerado por ./gradlew tickproofApprove
 ```
 
 ## Exemplo real (mod de exemplo, `crusher/processing.yaml`)
 ```yaml
-craftai: 1
-id: craftai_example:crusher/processing
+tickproof: 1
+id: tickproof_example:crusher/processing
 title: Um minério vira dois pós consumindo exatamente 4000 FE
 spec: docs/features/crusher.md
 covers: [R1, R2, R10]
 arena: { size: [5, 3, 5] }        # y = 0 é o piso (smooth stone); posições relativas à arena
 timeout_ticks: 400
 setup:
-  - set_block: { pos: [2, 1, 2], block: craftai_example:crusher }
+  - set_block: { pos: [2, 1, 2], block: tickproof_example:crusher }
 steps:
   - energy_insert: { pos: [2, 1, 2], amount: 1000, expect: 1000 }
   - insert: { pos: [2, 1, 2], item: minecraft:raw_iron, count: 1, expect: 1 }
@@ -46,10 +46,10 @@ steps:
   - assert: { block: { pos: [2, 1, 2], properties: { lit: "true" } } }
   - assert_never:
       for_ticks: 190
-      that: { inventory: { pos: [2, 1, 2], item: craftai_example:iron_dust } }
+      that: { inventory: { pos: [2, 1, 2], item: tickproof_example:iron_dust } }
   - assert_eventually:
       within_ticks: 20
-      that: { inventory: { pos: [2, 1, 2], slot: 1, item: craftai_example:iron_dust, equals: 2 } }
+      that: { inventory: { pos: [2, 1, 2], slot: 1, item: tickproof_example:iron_dust, equals: 2 } }
   - assert:
       - { inventory: { pos: [2, 1, 2], slot: 0, empty: true } }
       - { logs: { level: ERROR } }   # nenhum ERROR durante o cenário
@@ -58,7 +58,7 @@ steps:
 ## Campos de topo
 | Campo | Obrigatório | Descrição |
 |---|---|---|
-| `craftai` | sim | Versão do formato (`1`) |
+| `tickproof` | sim | Versão do formato (`1`) |
 | `id` | sim | `namespace:caminho` (minúsculas). Vira o id da test instance GameTest |
 | `title`, `description`, `tags` | não | Texto livre / rótulos |
 | `spec`, `covers` | não | Rastreabilidade com a spec ([[Specs de Feature]]) |
@@ -98,8 +98,8 @@ Condições: as famílias de [[Asserções Tipadas]] (`block`, `inventory`, `ene
 - O tick do cenário acompanha o `gameTime` do mundo (chamadas repetidas no mesmo tick são ignoradas).
 - Ao vivo (`scenario_run`): com o jogo congelado, faz step rápido e exato; caso contrário, sprint. A arena só começa quando
   os chunks estão simulando (blocos e entidades).
-- GameTest: cada cenário é uma test instance do tipo `craftai:scenario`, ambiente `craftai:default`, estrutura
-  `craftai:arena/XxYxZ` gerada em memória; `maxTicks = timeout_ticks + 20`.
+- GameTest: cada cenário é uma test instance do tipo `tickproof:scenario`, ambiente `tickproof:default`, estrutura
+  `tickproof:arena/XxYxZ` gerada em memória; `maxTicks = timeout_ticks + 20`.
 
 ## Fora do v1 (planejado)
 `environment` (hora/clima/gamerules), `spawn_entity`, `repeat`. (Os passos `gui_*` entraram em 2026-12-17.)

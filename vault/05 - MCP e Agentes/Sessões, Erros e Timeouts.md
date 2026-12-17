@@ -1,7 +1,7 @@
 ---
 tipo: mcp
 status: proposto
-tags: [craftai, tipo/mcp]
+tags: [tickproof, tipo/mcp]
 criado: 2026-12-16
 atualizado: 2026-12-16
 relacionados: ["[[Protocolo da Ponte]]", "[[Ciclo de Vida de Instâncias]]"]
@@ -10,7 +10,7 @@ relacionados: ["[[Protocolo da Ponte]]", "[[Ciclo de Vida de Instâncias]]"]
 # Sessões, Erros e Timeouts
 
 ## Sessão
-- Uma **sessão CraftAI** = vida do processo do [[Servidor MCP]] para um projeto.
+- Uma **sessão Tickproof** = vida do processo do [[Servidor MCP]] para um projeto.
 - A sessão sobrevive a reinícios do jogo; guarda: instância ativa, mundo, gravação em andamento, contagem de falhas por asserção (para [[Limites de Iteração e Escalonamento]]).
 - Se o jogo reinicia no meio de uma gravação, a gravação marca uma quebra e continua.
 
@@ -24,7 +24,7 @@ relacionados: ["[[Protocolo da Ponte]]", "[[Ciclo de Vida de Instâncias]]"]
 | `CHUNK_NOT_LOADED` | Região fora da área carregada | Usar área da arena |
 | `TIMEOUT` | Operação excedeu o limite | Ver progresso; aumentar o limite com justificativa |
 | `GAME_CRASHED` | Processo morreu | Ler o crash report anexado; corrigir; reiniciar |
-| `PROTOCOL_MISMATCH` | Versões incompatíveis | Atualizar o CraftAI |
+| `PROTOCOL_MISMATCH` | Versões incompatíveis | Atualizar o Tickproof |
 | `RESTART_REQUIRED` | Hot-swap insuficiente | `instance_restart` |
 
 Toda mensagem de erro traz: o que aconteceu, por quê (se conhecido) e o próximo passo sugerido.

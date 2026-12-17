@@ -4,7 +4,7 @@ componente: bridge-client
 linguagem: Java 25 (mod NeoForge)
 fase_introducao: F1
 status: aceito
-tags: [craftai, tipo/componente, componente/ponte]
+tags: [tickproof, tipo/componente, componente/ponte]
 criado: 2026-12-16
 atualizado: 2026-12-16
 relacionados: ["[[ADR-022 Screenshot Antecipada no Roadmap]]", "[[GUIs e Menus]]", "[[Validação Visual]]"]

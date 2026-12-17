@@ -4,7 +4,7 @@ componente: scenario-runner
 linguagem: Java 25 (mod NeoForge)
 fase_introducao: F2
 status: aceito
-tags: [craftai, tipo/componente, componente/testes]
+tags: [tickproof, tipo/componente, componente/testes]
 criado: 2026-12-16
 atualizado: 2026-12-16
 relacionados: ["[[ADR-012 Cenários Declarativos sobre GameTest Nativo]]", "[[Integração com GameTest Nativo]]", "[[Asserções Tipadas]]"]

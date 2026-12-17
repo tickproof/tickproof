@@ -1,26 +1,26 @@
 ---
 tipo: autonomia
 status: aceito
-tags: [craftai, tipo/autonomia]
+tags: [tickproof, tipo/autonomia]
 criado: 2026-12-16
 atualizado: 2026-12-16
-relacionados: ["[[ADR-014 CraftAI Não Altera Código-fonte]]", "[[Pacote de Skills para Agentes]]", "[[Limites de Iteração e Escalonamento]]"]
+relacionados: ["[[ADR-014 Tickproof Não Altera Código-fonte]]", "[[Pacote de Skills para Agentes]]", "[[Limites de Iteração e Escalonamento]]"]
 ---
 
 # Ciclo Agêntico e Responsabilidades
 
-Decisão em [[ADR-014 CraftAI Não Altera Código-fonte]].
+Decisão em [[ADR-014 Tickproof Não Altera Código-fonte]].
 
 | Etapa | Responsável | Natureza | Entrada | Saída |
 |---|---|---|---|---|
 | Planejar | Agente (guiado pelas skills) | IA | Spec, pedido do usuário | Plano de verificação |
-| Executar | CraftAI | Determinístico | Ferramentas / cenário | Estado do jogo alterado |
-| Observar | CraftAI | Determinístico | Inspeção, logs, screenshots | Observações + evidências |
-| Validar | CraftAI | Determinístico | Asserções tipadas | Passou / falhou com esperado × obtido |
+| Executar | Tickproof | Determinístico | Ferramentas / cenário | Estado do jogo alterado |
+| Observar | Tickproof | Determinístico | Inspeção, logs, screenshots | Observações + evidências |
+| Validar | Tickproof | Determinístico | Asserções tipadas | Passou / falhou com esperado × obtido |
 | Diagnosticar | Agente | IA | Pacote de evidências | Hipóteses |
 | Corrigir | Agente | IA | Hipótese | Mudança de código (sob as permissões do agente) |
-| Reexecutar | CraftAI (disparado pelo agente) | Determinístico | Mesmo cenário | Novo resultado |
-| Proteger a regressão | CraftAI + humano | Determinístico + aprovação | Manifesto | Aprovação ou bloqueio |
+| Reexecutar | Tickproof (disparado pelo agente) | Determinístico | Mesmo cenário | Novo resultado |
+| Proteger a regressão | Tickproof + humano | Determinístico + aprovação | Manifesto | Aprovação ou bloqueio |
 
 ## Níveis de autonomia
 | Nível | O agente pode | Exige humano |

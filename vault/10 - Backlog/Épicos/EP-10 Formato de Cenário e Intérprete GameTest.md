@@ -4,7 +4,7 @@ id: EP-10
 fase: F2
 prioridade: 10
 status: backlog
-tags: [craftai, tipo/epico, fase/f2]
+tags: [tickproof, tipo/epico, fase/f2]
 criado: 2026-12-16
 atualizado: 2026-12-17
 ---
@@ -22,7 +22,7 @@ RF-26, RF-27
 - [x] Critérios do spike de [[Integração com GameTest Nativo]] atendidos com cenários em YAML.
 
 ### HS-10.2 — Como agente, quero validar um cenário antes de rodar
-- [x] `scenario_validate` aponta erros com linha e caminho no YAML; JSON Schema publicado como Resource. *(schema gerado de `ScenarioFormat`: Resource `craftai://scenario-schema`, ferramenta `scenario_schema`, arquivo `docs/schema/scenario-v1.schema.json`)*
+- [x] `scenario_validate` aponta erros com linha e caminho no YAML; JSON Schema publicado como Resource. *(schema gerado de `ScenarioFormat`: Resource `tickproof://scenario-schema`, ferramenta `scenario_schema`, arquivo `docs/schema/scenario-v1.schema.json`)*
 
 ### HS-10.3 — Como agente, quero executar um cenário na instância persistente ou numa efêmera
 - [x] `scenario_run` retorna resultado por passo; posições relativas à arena. *(na instância persistente, em arena reservada e limpa)*

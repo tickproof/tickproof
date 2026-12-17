@@ -1,7 +1,7 @@
 ---
 tipo: escopo
 status: aceito
-tags: [craftai, tipo/escopo]
+tags: [tickproof, tipo/escopo]
 criado: 2026-12-16
 atualizado: 2026-12-16
 relacionados: ["[[Roadmap]]", "[[Requisitos Funcionais]]", "[[Métricas de Sucesso]]"]
@@ -36,4 +36,4 @@ O **MVP** corresponde às fases **F0 a F2** do [[Roadmap]]: é o mínimo para at
 | Instância com modpack real (jar em launcher) | Pós-1.0 |
 | Overlay in-game | Sem previsão |
 | Execução de código arbitrário | **Nunca** ([[ADR-010 Granularidade de Ferramentas e Comandos]]) |
-| Edição de código pelo CraftAI | **Nunca** ([[ADR-014 CraftAI Não Altera Código-fonte]]) |
+| Edição de código pelo Tickproof | **Nunca** ([[ADR-014 Tickproof Não Altera Código-fonte]]) |

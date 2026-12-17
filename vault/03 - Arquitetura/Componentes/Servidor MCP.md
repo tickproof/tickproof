@@ -4,7 +4,7 @@ componente: mcp-server
 linguagem: Java 25
 fase_introducao: F0
 status: aceito
-tags: [craftai, tipo/componente, componente/mcp]
+tags: [tickproof, tipo/componente, componente/mcp]
 criado: 2026-12-16
 atualizado: 2026-12-16
 relacionados: ["[[ADR-004 Servidor MCP Externo em Java]]", "[[Catálogo de Ferramentas MCP]]", "[[Ciclo de Vida de Instâncias]]"]
@@ -22,7 +22,7 @@ relacionados: ["[[ADR-004 Servidor MCP Externo em Java]]", "[[Catálogo de Ferra
 - Gerar o token de sessão e validar a ponte ([[ADR-019 Isolamento e Segurança da Ponte]]).
 
 ## Não é responsabilidade
-- Editar código-fonte ([[ADR-014 CraftAI Não Altera Código-fonte]]).
+- Editar código-fonte ([[ADR-014 Tickproof Não Altera Código-fonte]]).
 - Avaliar asserções dentro do jogo (é do [[Runner de Cenários]]).
 
 ## Interfaces

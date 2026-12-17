@@ -4,7 +4,7 @@ id: EP-07
 fase: F1
 prioridade: 7
 status: backlog
-tags: [craftai, tipo/epico, fase/f1]
+tags: [tickproof, tipo/epico, fase/f1]
 criado: 2026-12-16
 atualizado: 2026-12-16
 ---

@@ -1,7 +1,7 @@
 ---
 tipo: autonomia
 status: aceito
-tags: [craftai, tipo/autonomia]
+tags: [tickproof, tipo/autonomia]
 criado: 2026-12-16
 atualizado: 2026-12-17
 relacionados: ["[[Relatórios]]", "[[Persistência, Logs e Evidências]]", "[[Asserções Tipadas]]"]
@@ -36,12 +36,12 @@ bug `single_output`, os 7 cenários que falham recebem "obtido 1 de 2 esperado(s
 espera/asserção, o relatório traz o que mudou desde então — blocos, chaves de NBT (antes → depois) e saldo de entidades —
 ou seja, **só o que o mod fez sozinho**. Arena inalterada gera a pista `inert`. Ex.: com o bug `no_tick` (ticker não
 registrado), 4 cenários recebem `inert` e as receitas mostram a energia do gerador chegando sem nenhum progresso.
-**Falhas consecutivas**: o `craftaiReport` cruza a execução atual com as registradas em `build/craftai/runs/` (cada
+**Falhas consecutivas**: o `tickproofReport` cruza a execução atual com as registradas em `build/tickproof/runs/` (cada
 `run.json` guarda `results.failures` e `results.passed`) e marca cada cenário que falhou com `failStreak`/`failingSince`
 ("Falha há N execuções seguidas (desde <runId>)" no `report.html` e aviso no log do Gradle). Execuções que não rodaram o
-cenário (filtro `-Pcraftai.tests`) são puladas; o contador para na última em que ele passou.
+cenário (filtro `-Ptickproof.tests`) são puladas; o contador para na última em que ele passou.
 
-## Heurísticas que o CraftAI pré-computa (determinísticas)
+## Heurísticas que o Tickproof pré-computa (determinísticas)
 - Exceção lançada durante o cenário → destacada no topo.
 - Valor "quase certo" (por exemplo, 1 de 2 itens) → indicado como falha parcial.
 - Bloco alvo ausente ou trocado → indicado como problema de setup, não de lógica.

@@ -1,0 +1,9 @@
+{
+  "itemGroup.tickproof_example": "Tickproof Example",
+  "block.tickproof_example.crusher": "Crusher",
+  "block.tickproof_example.creative_generator": "Creative Generator",
+  "item.tickproof_example.iron_dust": "Iron Dust",
+  "item.tickproof_example.gold_dust": "Gold Dust",
+  "item.tickproof_example.copper_dust": "Copper Dust",
+  "message.tickproof_example.crusher.status": "Energy: %s/%s FE | Progress: %s/%s"
+}

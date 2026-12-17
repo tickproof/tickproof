@@ -1,15 +1,15 @@
-// Plugin Gradle do CraftAI (ADR-017): injeta a ponte apenas nas runs de desenvolvimento.
+// Plugin Gradle do Tickproof (ADR-017): injeta a ponte apenas nas runs de desenvolvimento.
 plugins {
     id 'java-gradle-plugin'
     id 'maven-publish'
 }
 
-group = 'dev.craftai'
+group = 'io.github.tickproof'
 version = '0.1.0-SNAPSHOT'
 
-// A versão do plugin é a mesma da ponte que ele injeta em projetos externos (dev.craftai:craftai-bridge:<versão>).
+// A versão do plugin é a mesma da ponte que ele injeta em projetos externos (io.github.tickproof:tickproof-bridge:<versão>).
 var pluginVersionResource = tasks.register('generateVersionResource') {
-    var out = layout.buildDirectory.dir('generated/craftaiVersion')
+    var out = layout.buildDirectory.dir('generated/tickproofVersion')
     // Mesmas chaves do plugin-dist (compatibilidade declarada pela ponte), lidas do gradle.properties do monorepo.
     var rootProps = new Properties()
     file('../gradle.properties').withInputStream { rootProps.load(it) }
@@ -18,7 +18,7 @@ var pluginVersionResource = tasks.register('generateVersionResource') {
     inputs.properties props
     outputs.dir out
     doLast {
-        out.get().file('craftai-plugin.properties').asFile.with {
+        out.get().file('tickproof-plugin.properties').asFile.with {
             parentFile.mkdirs()
             text = props.collect { k, v -> "${k}=${v}" }.join('\n') + '\n'
         }
@@ -41,14 +41,14 @@ dependencies {
 
 gradlePlugin {
     plugins {
-        craftai {
-            id = 'dev.craftai'
-            implementationClass = 'dev.craftai.gradle.CraftAIPlugin'
+        tickproof {
+            id = 'io.github.tickproof'
+            implementationClass = 'io.github.tickproof.gradle.TickproofPlugin'
         }
     }
 }
 
-// craftaiInit: a skill do agente vem da fonte única em skills/ (empacotada no plugin).
+// tickproofInit: a skill do agente vem da fonte única em skills/ (empacotada no plugin).
 tasks.named('processResources', ProcessResources) {
-    from('../skills/claude-code/craftai-validate-feature/SKILL.md') { into 'craftai-init' }
+    from('../skills/claude-code/tickproof-validate-feature/SKILL.md') { into 'tickproof-init' }
 }

@@ -1,7 +1,7 @@
 ---
 tipo: mcp
 status: proposto
-tags: [craftai, tipo/mcp, componente/mcp]
+tags: [tickproof, tipo/mcp, componente/mcp]
 criado: 2026-12-16
 atualizado: 2026-12-17
 relacionados: ["[[ADR-010 Granularidade de Ferramentas e Comandos]]", "[[Resources MCP]]", "[[Servidor MCP]]"]
@@ -71,4 +71,4 @@ Catálogo **proposto** (nomes e parâmetros finais definidos na implementação)
 | `approval_status` | Lista rascunhos, aprovados e modificados (aprovar **não** é uma ferramenta MCP) | F2 |
 | `report_get` | Resumo de uma execução | F1 |
 
-> **Intencionalmente ausentes:** execução de código arbitrário; aprovar testes; editar código-fonte ([[ADR-014 CraftAI Não Altera Código-fonte]], [[ADR-015 Trava de Testes Aprovados]]).
+> **Intencionalmente ausentes:** execução de código arbitrário; aprovar testes; editar código-fonte ([[ADR-014 Tickproof Não Altera Código-fonte]], [[ADR-015 Trava de Testes Aprovados]]).

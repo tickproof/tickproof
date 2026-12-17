@@ -3,7 +3,7 @@ tipo: adr
 id: ADR-004
 status: aceito
 decisoes_origem: [D14, D16]
-tags: [craftai, tipo/adr, status/aceito]
+tags: [tickproof, tipo/adr, status/aceito]
 criado: 2026-12-16
 atualizado: 2026-12-16
 relacionados: ["[[Servidor MCP]]", "[[Protocolo da Ponte]]", "[[Ciclo de Vida de Instâncias]]"]

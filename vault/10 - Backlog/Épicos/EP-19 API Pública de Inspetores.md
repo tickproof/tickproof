@@ -4,7 +4,7 @@ id: EP-19
 fase: F4
 prioridade: 19
 status: em-andamento
-tags: [craftai, tipo/epico, fase/f4]
+tags: [tickproof, tipo/epico, fase/f4]
 criado: 2026-12-16
 atualizado: 2026-12-17
 ---

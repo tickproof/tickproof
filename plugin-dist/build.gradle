@@ -1,5 +1,5 @@
-// Plugin dev.craftai para distribuição (ADR-017): as mesmas fontes de gradle-plugin/, com a ponte e o servidor MCP
-// embutidos. Um terceiro só aplica o plugin; craftaiInit extrai o servidor MCP e a ponte entra nas runs do CraftAI.
+// Plugin io.github.tickproof para distribuição (ADR-017): as mesmas fontes de gradle-plugin/, com a ponte e o servidor MCP
+// embutidos. Um terceiro só aplica o plugin; tickproofInit extrai o servidor MCP e a ponte entra nas runs do Tickproof.
 // O included build gradle-plugin/ continua servindo o monorepo (o mod de exemplo usa a ponte como projeto irmão).
 plugins {
     id 'java-gradle-plugin'
@@ -8,7 +8,7 @@ plugins {
     id 'com.gradle.plugin-publish' version '1.3.1'
 }
 
-base { archivesName = 'craftai-gradle-plugin' }
+base { archivesName = 'tickproof-gradle-plugin' }
 
 repositories {
     gradlePluginPortal()
@@ -37,12 +37,12 @@ sourceSets.test.java.srcDirs = [rootProject.file('gradle-plugin/src/test/java')]
 
 // Compatibilidade declarada pela ponte (a mesma do neoforge.mods.toml dela) + versão: lidas pelo plugin em runtime.
 var versionResource = tasks.register('generateVersionResource') {
-    var out = layout.buildDirectory.dir('generated/craftaiVersion')
+    var out = layout.buildDirectory.dir('generated/tickproofVersion')
     var props = [version: project.version.toString(), neoMin: neo_version, mcRange: minecraft_version_range, mcTested: minecraft_version]
     inputs.properties props
     outputs.dir out
     doLast {
-        out.get().file('craftai-plugin.properties').asFile.with {
+        out.get().file('tickproof-plugin.properties').asFile.with {
             parentFile.mkdirs()
             text = props.collect { k, v -> "${k}=${v}" }.join('\n') + '\n'
         }
@@ -51,32 +51,32 @@ var versionResource = tasks.register('generateVersionResource') {
 sourceSets.main.resources.srcDir(versionResource)
 
 tasks.named('processResources', ProcessResources) {
-    from(rootProject.file('skills/claude-code/craftai-validate-feature/SKILL.md')) { into 'craftai-init' }
+    from(rootProject.file('skills/claude-code/tickproof-validate-feature/SKILL.md')) { into 'tickproof-init' }
     // Artefatos embutidos, com nomes fixos.
-    from(project(':bridge').tasks.named('jar')) { into 'craftai-embed'; rename { 'craftai-bridge.jar' } }
-    from(project(':mcp-server').tasks.named('fatJar')) { into 'craftai-embed'; rename { 'craftai-mcp.jar' } }
+    from(project(':bridge').tasks.named('jar')) { into 'tickproof-embed'; rename { 'tickproof-bridge.jar' } }
+    from(project(':mcp-server').tasks.named('fatJar')) { into 'tickproof-embed'; rename { 'tickproof-mcp.jar' } }
 }
 
 gradlePlugin {
-    // URL do repositório: o workflow de release passa -Pcraftai.repoUrl=<url do GitHub>.
-    website = providers.gradleProperty('craftai.repoUrl').orElse('https://github.com/')
-    vcsUrl = providers.gradleProperty('craftai.repoUrl').orElse('https://github.com/')
+    // URL do repositório: o workflow de release passa -Ptickproof.repoUrl=<url do GitHub>.
+    website = providers.gradleProperty('tickproof.repoUrl').orElse('https://github.com/tickproof/tickproof')
+    vcsUrl = providers.gradleProperty('tickproof.repoUrl').orElse('https://github.com/tickproof/tickproof')
     plugins {
-        craftai {
-            // Id provisório: a publicação no Plugin Portal exige um namespace do mantenedor (domínio ou io.github.<usuário>).
-            id = 'dev.craftai'
-            implementationClass = 'dev.craftai.gradle.CraftAIPlugin'
-            displayName = 'CraftAI'
+        tickproof {
+            // Namespace io.github.tickproof (organização github.com/tickproof), aceito pelo Plugin Portal sem domínio (ADR-027).
+            id = 'io.github.tickproof'
+            implementationClass = 'io.github.tickproof.gradle.TickproofPlugin'
+            displayName = 'Tickproof'
             description = 'QA automatizado para mods NeoForge com agentes de IA (MCP) e regressão GameTest sem IA.'
             tags.set(['minecraft', 'neoforge', 'testing', 'gametest', 'mcp', 'ai'])
         }
     }
 }
 
-// Mesmas coordenadas do plugin incluído (dev.craftai:craftai-gradle-plugin): o marcador do plugin aponta para elas.
+// Mesmas coordenadas do plugin incluído (io.github.tickproof:tickproof-gradle-plugin): o marcador do plugin aponta para elas.
 publishing {
     publications.withType(MavenPublication).configureEach {
-        if (name == 'pluginMaven') artifactId = 'craftai-gradle-plugin'
+        if (name == 'pluginMaven') artifactId = 'tickproof-gradle-plugin'
     }
 }
 tasks.withType(Javadoc).configureEach { options.addStringOption('Xdoclint:none', '-quiet'); options.encoding = 'UTF-8' }

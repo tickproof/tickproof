@@ -1,7 +1,7 @@
 ---
 tipo: integracao
 status: aceito
-tags: [craftai, tipo/integracao]
+tags: [tickproof, tipo/integracao]
 criado: 2026-12-16
 atualizado: 2026-12-16
 relacionados: ["[[ADR-002 Alvo NeoForge 26.1]]", "[[GameTest e Testframeworks]]"]
@@ -20,7 +20,7 @@ relacionados: ["[[ADR-002 Alvo NeoForge 26.1]]", "[[GameTest e Testframeworks]]"
 | MC 26.3 lançado em 15/09/2026; NeoForge 26.3 em beta na data da pesquisa | [Fabric 26.3](https://fabricmc.net/2026/09/15/263.html) |
 | Comando `/tick` com `freeze`, `step`, `sprint` | Conhecimento do jogo (desde 1.20.3) |
 
-## APIs do NeoForge que o CraftAI usa
+## APIs do NeoForge que o Tickproof usa
 - **GameTest** (vanilla + extensões NeoForge): base da regressão ([[Integração com GameTest Nativo]]).
 - **Capabilities** (blocos/entidades/itens): inspeção genérica de itens, energia e fluidos ([[Inspeção de Mods de Terceiros]]).
 - **FakePlayer**: jogador simulado do lado servidor ([[Jogador Simulado]]).

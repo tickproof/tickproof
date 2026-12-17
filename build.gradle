@@ -1,7 +1,7 @@
-// Configuração comum a todos os módulos do CraftAI.
+// Configuração comum a todos os módulos do Tickproof.
 subprojects {
-    group = rootProject.craftai_group
-    version = rootProject.craftai_version
+    group = rootProject.tickproof_group
+    version = rootProject.tickproof_version
 
     pluginManager.withPlugin('java') {
         java.toolchain.languageVersion = JavaLanguageVersion.of(25)
@@ -14,11 +14,11 @@ subprojects {
     }
 }
 
-// Instala o CraftAI para mods de outros repositórios: o plugin de distribuição (com a ponte e o servidor MCP embutidos)
-// vai para o Maven local (~/.m2). No mod: plugin dev.craftai + ./gradlew craftaiInit.
-tasks.register('craftaiInstallLocal') {
-    group = 'craftai'
-    description = 'Publica no Maven local o plugin dev.craftai com a ponte e o servidor MCP embutidos.'
+// Instala o Tickproof para mods de outros repositórios: o plugin de distribuição (com a ponte e o servidor MCP embutidos)
+// vai para o Maven local (~/.m2). No mod: plugin io.github.tickproof + ./gradlew tickproofInit.
+tasks.register('tickproofInstallLocal') {
+    group = 'tickproof'
+    description = 'Publica no Maven local o plugin io.github.tickproof com a ponte e o servidor MCP embutidos.'
     dependsOn ':plugin-dist:publishToMavenLocal', ':bridge:publishToMavenLocal'
-    doLast { logger.lifecycle('CraftAI instalado no Maven local. No projeto do mod: plugin dev.craftai e ./gradlew craftaiInit') }
+    doLast { logger.lifecycle('Tickproof instalado no Maven local. No projeto do mod: plugin io.github.tickproof e ./gradlew tickproofInit') }
 }

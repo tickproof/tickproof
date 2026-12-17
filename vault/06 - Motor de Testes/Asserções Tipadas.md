@@ -1,7 +1,7 @@
 ---
 tipo: testes
 status: proposto
-tags: [craftai, tipo/testes]
+tags: [tickproof, tipo/testes]
 criado: 2026-12-16
 atualizado: 2026-12-17
 relacionados: ["[[ADR-013 IA Não Reprova Regressão]]", "[[Modelo de Cenário]]", "[[EP-11 Asserções Tipadas]]"]

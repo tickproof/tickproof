@@ -1,4 +1,4 @@
-// Formato de cenário do CraftAI (ADR-012, ADR-024): YAML → JSON validado, com erros por caminho e linha.
+// Formato de cenário do Tickproof (ADR-012, ADR-024): YAML → JSON validado, com erros por caminho e linha.
 // Usado pelo servidor MCP (scenario_validate/scenario_run) e pelo plugin Gradle (compila cenários para o jogo).
 plugins { id 'java-library' }
 
@@ -13,8 +13,8 @@ dependencies {
 // Também compilado pelo plugin Gradle (Java 17).
 tasks.withType(JavaCompile).configureEach { options.release = 17 }
 
-// ./gradlew :scenario-model:test -Pcraftai.updateSchema=true regrava docs/schema/scenario-v1.schema.json.
+// ./gradlew :scenario-model:test -Ptickproof.updateSchema=true regrava docs/schema/scenario-v1.schema.json.
 tasks.named('test') {
-    systemProperty 'craftai.updateSchema', providers.gradleProperty('craftai.updateSchema').getOrElse('false')
+    systemProperty 'tickproof.updateSchema', providers.gradleProperty('tickproof.updateSchema').getOrElse('false')
     inputs.files(rootProject.fileTree('docs/schema')).withPropertyName('publishedSchema')
 }

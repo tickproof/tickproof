@@ -1,7 +1,7 @@
 ---
 tipo: referencia
 verificado_em: 2026-12-16
-tags: [craftai, tipo/referencia]
+tags: [tickproof, tipo/referencia]
 relacionados: ["[[Panorama de Soluções Existentes]]"]
 ---
 

@@ -1,0 +1,9 @@
+{
+  "itemGroup.tickproof_example": "Tickproof Exemplo",
+  "block.tickproof_example.crusher": "Triturador",
+  "block.tickproof_example.creative_generator": "Gerador Criativo",
+  "item.tickproof_example.iron_dust": "Pó de Ferro",
+  "item.tickproof_example.gold_dust": "Pó de Ouro",
+  "item.tickproof_example.copper_dust": "Pó de Cobre",
+  "message.tickproof_example.crusher.status": "Energia: %s/%s FE | Progresso: %s/%s"
+}

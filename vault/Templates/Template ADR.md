@@ -3,7 +3,7 @@ tipo: adr
 id: ADR-XXX
 status: proposto
 decisoes_origem: []
-tags: [craftai, tipo/adr, status/proposto]
+tags: [tickproof, tipo/adr, status/proposto]
 criado: {{date}}
 atualizado: {{date}}
 substitui:

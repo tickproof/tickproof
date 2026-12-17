@@ -1,7 +1,7 @@
 ---
 tipo: autonomia
 status: aceito
-tags: [craftai, tipo/autonomia]
+tags: [tickproof, tipo/autonomia]
 criado: 2026-12-16
 atualizado: 2026-12-16
 relacionados: ["[[ADR-016 Specs de Feature como Fonte da Verdade]]", "[[Template Spec de Feature]]", "[[Modelo de Cenário]]"]
@@ -26,7 +26,7 @@ No repositório do mod: `docs/features/<feature>.md` (Markdown com frontmatter).
 ```
 
 ## Cobertura
-O CraftAI cruza `covers:` dos cenários com as regras da spec e reporta regras **sem cobertura** (RF-32). Regras sem cenário são o próximo alvo do agente.
+O Tickproof cruza `covers:` dos cenários com as regras da spec e reporta regras **sem cobertura** (RF-32). Regras sem cenário são o próximo alvo do agente.
 
 ## Ciclo de vida
 Spec escrita (pelo agente ou pelo humano) → revisada pelo humano → cenários gerados → aprovados. Mudança de intenção = mudar primeiro a spec.

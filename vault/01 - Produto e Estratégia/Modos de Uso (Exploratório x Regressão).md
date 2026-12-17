@@ -1,7 +1,7 @@
 ---
 tipo: conceito
 status: aceito
-tags: [craftai, tipo/conceito]
+tags: [tickproof, tipo/conceito]
 criado: 2026-12-16
 atualizado: 2026-12-16
 relacionados: ["[[ADR-003 Modos Exploratório e Regressão]]", "[[Da Exploração ao Teste]]", "[[Topologias de Execução]]"]

@@ -3,7 +3,7 @@ tipo: adr
 id: ADR-010
 status: aceito
 decisoes_origem: [D17, D18]
-tags: [craftai, tipo/adr, status/aceito]
+tags: [tickproof, tipo/adr, status/aceito]
 criado: 2026-12-16
 atualizado: 2026-12-16
 relacionados: ["[[Catálogo de Ferramentas MCP]]", "[[Modelo de Ameaças]]"]

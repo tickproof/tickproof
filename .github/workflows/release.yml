@@ -31,7 +31,7 @@ jobs:
         run: |
           V="${GITHUB_REF_NAME#v}"
           echo "version=$V" >> "$GITHUB_OUTPUT"
-          echo "args=-Pcraftai_version=$V -Pcraftai.repoUrl=${GITHUB_SERVER_URL}/${GITHUB_REPOSITORY} --console=plain" >> "$GITHUB_OUTPUT"
+          echo "args=-Ptickproof_version=$V -Ptickproof.repoUrl=${GITHUB_SERVER_URL}/${GITHUB_REPOSITORY} --console=plain" >> "$GITHUB_OUTPUT"
 
       - name: Build e testes
         run: |
@@ -39,16 +39,16 @@ jobs:
           ./gradlew build ${{ steps.version.outputs.args }}
 
       - name: Regressão GameTest (mod de exemplo)
-        run: ./gradlew :example-mod:craftaiTest -Pcraftai.includeUnapproved=true ${{ steps.version.outputs.args }}
+        run: ./gradlew :example-mod:tickproofTest -Ptickproof.includeUnapproved=true ${{ steps.version.outputs.args }}
 
       - name: Artefatos
         run: |
           ./gradlew :plugin-dist:jar :bridge:jar :mcp-server:fatJar ${{ steps.version.outputs.args }}
           mkdir -p dist
           V="${{ steps.version.outputs.version }}"
-          cp plugin-dist/build/libs/craftai-gradle-plugin-$V.jar dist/
-          cp bridge/build/libs/craftai-bridge-$V.jar dist/
-          cp mcp-server/build/libs/craftai-mcp.jar dist/craftai-mcp-$V.jar
+          cp plugin-dist/build/libs/tickproof-gradle-plugin-$V.jar dist/
+          cp bridge/build/libs/tickproof-bridge-$V.jar dist/
+          cp mcp-server/build/libs/tickproof-mcp.jar dist/tickproof-mcp-$V.jar
           ls -la dist
 
       - name: GitHub Release
@@ -58,7 +58,7 @@ jobs:
           V="${{ steps.version.outputs.version }}"
           PRE=""
           case "$V" in *-*) PRE="--prerelease" ;; esac
-          gh release create "$GITHUB_REF_NAME" dist/* --title "CraftAI $V" --generate-notes $PRE
+          gh release create "$GITHUB_REF_NAME" dist/* --title "Tickproof $V" --generate-notes $PRE
 
       - name: Gradle Plugin Portal
         if: env.GRADLE_PUBLISH_KEY != '' && env.GRADLE_PUBLISH_SECRET != ''
@@ -71,5 +71,5 @@ jobs:
           name: release-reports
           path: |
             **/build/reports/tests/
-            example-mod/build/craftai/gametest/
+            example-mod/build/tickproof/gametest/
           if-no-files-found: ignore

@@ -1,7 +1,7 @@
 ---
 tipo: riscos
 status: vivo
-tags: [craftai, tipo/riscos]
+tags: [tickproof, tipo/riscos]
 criado: 2026-12-16
 atualizado: 2026-12-16
 relacionados: ["[[Status do Planejamento]]", "[[Modelo de Ameaças]]"]

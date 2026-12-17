@@ -1,7 +1,7 @@
 ---
 tipo: integracao
 status: aceito
-tags: [craftai, tipo/integracao]
+tags: [tickproof, tipo/integracao]
 criado: 2026-12-16
 atualizado: 2026-12-17
 relacionados: ["[[ADR-008 Interação Semântica com GUIs]]", "[[EP-15 GUI Semântica]]", "[[Ponte Cliente]]"]
@@ -32,7 +32,7 @@ slot, shift+clique, sincronização de data slots) também no GameTest e no CI.
 ### Em cenários
 Passos `gui_open`, `gui_click`, `gui_button {id, accepted?}`, `gui_close` e a família de condição
 `gui: {open?, type?, slot? | carried: true | data: i, item?, empty?, N}` ([[Modelo de Cenário]], [[Asserções Tipadas]]).
-Na falha, o pacote de evidências inclui o estado do menu. Exemplo: `example-mod/src/craftai/scenarios/crusher/gui.yaml`
+Na falha, o pacote de evidências inclui o estado do menu. Exemplo: `example-mod/src/tickproof/scenarios/crusher/gui.yaml`
 (R11 do triturador), que derruba o bug plantado `gui_accepts_any`.
 
 ### Com o jogador real (2026-12-17)

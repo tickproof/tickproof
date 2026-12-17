@@ -1,7 +1,7 @@
 ---
 tipo: testes
 status: proposto
-tags: [craftai, tipo/testes]
+tags: [tickproof, tipo/testes]
 criado: 2026-12-16
 atualizado: 2026-12-16
 relacionados: ["[[ADR-018 Formatos de Relatório]]", "[[Persistência, Logs e Evidências]]"]
@@ -17,7 +17,7 @@ Decisão em [[ADR-018 Formatos de Relatório]].
 - ✅ crusher/basic_processing (212 ticks)
 - ❌ crusher/no_energy — passo 4: assert_never `inventory.contains iron_dust` durante 300 ticks
   - esperado: nenhum pó | obtido: 1 iron_dust no tick 205
-  - evidências: run/craftai/runs/r-0142/evidence/no_energy/step-4/
+  - evidências: run/tickproof/runs/r-0142/evidence/no_energy/step-4/
   - logs: 0 ERROR, 1 WARN ("Crusher has no energy capability on side WEST")
 - ✅ generator/output
 Testes modificados: nenhum · Falhas consecutivas nesta asserção: 2/3

@@ -1,7 +1,7 @@
 ---
 tipo: moc
 status: vivo
-tags: [craftai, tipo/moc]
+tags: [tickproof, tipo/moc]
 criado: 2026-12-16
 atualizado: 2026-12-16
 ---

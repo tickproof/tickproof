@@ -1,7 +1,7 @@
 ---
 tipo: moc
 status: vivo
-tags: [craftai, tipo/moc, tipo/adr]
+tags: [tickproof, tipo/moc, tipo/adr]
 criado: 2026-12-16
 atualizado: 2026-12-17
 relacionados: ["[[Status do Planejamento]]", "[[Template ADR]]"]
@@ -27,7 +27,7 @@ Os ADRs são a **fonte da verdade** das decisões. As outras notas linkam para e
 | [[ADR-011 Controle de Tempo Determinístico]] | Testes | D19 |
 | [[ADR-012 Cenários Declarativos sobre GameTest Nativo]] | Testes | D20, D22, D23 |
 | [[ADR-013 IA Não Reprova Regressão]] | Testes / Autonomia | D21 |
-| [[ADR-014 CraftAI Não Altera Código-fonte]] | Autonomia | D24, D27 |
+| [[ADR-014 Tickproof Não Altera Código-fonte]] | Autonomia | D24, D27 |
 | [[ADR-015 Trava de Testes Aprovados]] | Autonomia / Segurança | D25 |
 | [[ADR-016 Specs de Feature como Fonte da Verdade]] | Autonomia | D26 |
 | [[ADR-017 Distribuição via Plugin Gradle e Skills]] | DX | D28, D29 |
@@ -40,6 +40,7 @@ Os ADRs são a **fonte da verdade** das decisões. As outras notas linkam para e
 | [[ADR-024 Cenários em YAML com JSON Schema]] | Testes | D41 |
 | [[ADR-025 Captura de Arena a partir da Exploração]] | Testes | D42 |
 | [[ADR-026 Inspetores por IMC sem Dependência]] | Integração | — |
+| [[ADR-027 Nome Tickproof e Namespace io.github.tickproof]] | Produto | D35 |
 
 ## Propostos (a validar)
 Nenhum no momento.

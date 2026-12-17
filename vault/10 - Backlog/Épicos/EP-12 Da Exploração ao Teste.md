@@ -4,7 +4,7 @@ id: EP-12
 fase: F2
 prioridade: 12
 status: backlog
-tags: [craftai, tipo/epico, fase/f2]
+tags: [tickproof, tipo/epico, fase/f2]
 criado: 2026-12-16
 atualizado: 2026-12-16
 ---

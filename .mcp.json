@@ -1,9 +1,9 @@
 {
   "mcpServers": {
-    "craftai": {
+    "tickproof": {
       "command": "java",
       "args": [
-        "-jar", "mcp-server/build/libs/craftai-mcp.jar",
+        "-jar", "mcp-server/build/libs/tickproof-mcp.jar",
         "--project-dir", ".",
         "--module", ":example-mod"
       ]

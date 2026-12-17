@@ -19,13 +19,13 @@ dependencies {
 }
 
 application {
-    mainClass = 'dev.craftai.mcp.CraftAIMcpMain'
+    mainClass = 'io.github.tickproof.mcp.TickproofMcpMain'
 }
 
-// Jar único executável: `java -jar craftai-mcp.jar`
+// Jar único executável: `java -jar tickproof-mcp.jar`
 tasks.register('fatJar', Jar) {
     group = 'build'
-    archiveFileName = 'craftai-mcp.jar'
+    archiveFileName = 'tickproof-mcp.jar'
     manifest { attributes 'Main-Class': application.mainClass.get() }
     duplicatesStrategy = DuplicatesStrategy.EXCLUDE
     from sourceSets.main.output

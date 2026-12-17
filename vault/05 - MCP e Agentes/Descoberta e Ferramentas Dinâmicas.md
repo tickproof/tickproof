@@ -1,7 +1,7 @@
 ---
 tipo: mcp
 status: proposto
-tags: [craftai, tipo/mcp]
+tags: [tickproof, tipo/mcp]
 criado: 2026-12-16
 atualizado: 2026-12-17
 relacionados: ["[[Inspeção de Mods de Terceiros]]", "[[EP-19 API Pública de Inspetores]]"]
@@ -11,7 +11,7 @@ relacionados: ["[[Inspeção de Mods de Terceiros]]", "[[EP-19 API Pública de I
 
 ## Como o agente descobre o que pode fazer
 1. **Lista de ferramentas MCP** com descrições escritas para LLM (o quê, quando usar, custo).
-2. `craftai://guide` e as [[Pacote de Skills para Agentes|skills]] explicam o fluxo.
+2. `tickproof://guide` e as [[Pacote de Skills para Agentes|skills]] explicam o fluxo.
 3. Resources de registros e capabilities dizem **o que existe** no jogo carregado.
 4. `inspect` num bloco diz **o que é possível** com ele (capabilities, campos e ações do inspetor).
 

@@ -1,7 +1,7 @@
 ---
 tipo: arquitetura
 status: aceito
-tags: [craftai, tipo/arquitetura]
+tags: [tickproof, tipo/arquitetura]
 criado: 2026-12-16
 atualizado: 2026-12-16
 relacionados: ["[[ADR-005 Topologias e Estratégia de Instâncias]]", "[[ADR-006 Lançamento via Gradle do Projeto]]", "[[EP-03 Ciclo de Vida de Instâncias]]"]

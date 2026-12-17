@@ -2,7 +2,7 @@
 tipo: requisitos
 categoria: funcional
 status: aceito
-tags: [craftai, tipo/requisito]
+tags: [tickproof, tipo/requisito]
 criado: 2026-12-16
 atualizado: 2026-12-16
 relacionados: ["[[MOC Requisitos]]", "[[Requisitos Não Funcionais]]", "[[Backlog (MOC)]]"]

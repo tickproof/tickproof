@@ -3,21 +3,21 @@ loaderVersion="[1,)"
 license="MIT"
 
 [[mods]]
-modId="craftai_example"
-version="${craftai_version}"
-displayName="CraftAI Example"
+modId="tickproof_example"
+version="${tickproof_version}"
+displayName="Tickproof Example"
 description='''
-Mod de exemplo do CraftAI: máquinas de referência para validar o framework.
+Mod de exemplo do Tickproof: máquinas de referência para validar o framework.
 '''
 
-[[dependencies.craftai_example]]
+[[dependencies.tickproof_example]]
     modId="neoforge"
     type="required"
     versionRange="[${neo_version},)"
     ordering="NONE"
     side="BOTH"
 
-[[dependencies.craftai_example]]
+[[dependencies.tickproof_example]]
     modId="minecraft"
     type="required"
     versionRange="${minecraft_version_range}"

@@ -3,7 +3,7 @@ tipo: adr
 id: ADR-009
 status: aceito
 decisoes_origem: [D12]
-tags: [craftai, tipo/adr, status/aceito]
+tags: [tickproof, tipo/adr, status/aceito]
 criado: 2026-12-16
 atualizado: 2026-12-16
 relacionados: ["[[Validação Visual]]", "[[ADR-013 IA Não Reprova Regressão]]"]

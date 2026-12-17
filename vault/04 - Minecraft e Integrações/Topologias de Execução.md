@@ -1,7 +1,7 @@
 ---
 tipo: integracao
 status: aceito
-tags: [craftai, tipo/integracao]
+tags: [tickproof, tipo/integracao]
 criado: 2026-12-16
 atualizado: 2026-12-16
 relacionados: ["[[ADR-005 Topologias e Estratégia de Instâncias]]", "[[Ciclo de Vida de Instâncias]]", "[[Modos de Uso (Exploratório x Regressão)]]"]

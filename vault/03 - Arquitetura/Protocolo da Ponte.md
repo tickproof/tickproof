@@ -1,7 +1,7 @@
 ---
 tipo: arquitetura
 status: aceito
-tags: [craftai, tipo/arquitetura, componente/protocolo]
+tags: [tickproof, tipo/arquitetura, componente/protocolo]
 criado: 2026-12-16
 atualizado: 2026-12-16
 relacionados: ["[[ADR-023 Protocolo JSON-RPC sobre WebSocket]]", "[[Sessões, Erros e Timeouts]]", "[[EP-02 Protocolo da Ponte]]"]
@@ -22,17 +22,17 @@ sequenceDiagram
     participant G as Gradle
     participant B as Ponte (no jogo)
     MCP->>MCP: Abre WebSocket em 127.0.0.1:porta efêmera, gera token da instância
-    MCP->>G: gradlew :mod:runCraftaiServer|Client -Pcraftai.url -Pcraftai.token -Pcraftai.instance
-    G->>B: Inicia o jogo com a ponte (-Dcraftai.*)
+    MCP->>G: gradlew :mod:runTickproofServer|Client -Ptickproof.url -Ptickproof.token -Ptickproof.instance
+    G->>B: Inicia o jogo com a ponte (-Dtickproof.*)
     B->>B: Recusa se produção; só aceita URL loopback
-    B->>MCP: Conecta (header X-CraftAI-Token) — token inválido → HTTP 403
+    B->>MCP: Conecta (header X-Tickproof-Token) — token inválido → HTTP 403
     B->>MCP: bridge.hello {protocolVersion, token, instance, gameInfo, state}
     MCP-->>B: ok (versão incompatível → PROTOCOL_MISMATCH e encerramento, RNF-10)
     B--)MCP: event.state {WORLD_LOADED | WORLD_UNLOADED | STOPPING}
 ```
 
 - **Uma conexão por processo de jogo** (no cliente, a mesma conexão atende servidor integrado e cliente; cada método roteia para a server thread ou render thread).
-- **Encerramento órfão:** se a conexão cair (MCP morto, por exemplo), a ponte encerra o jogo após `craftai.orphanShutdownSeconds` (padrão 5 s). O MCP encerra sozinho quando o stdin do cliente MCP fecha.
+- **Encerramento órfão:** se a conexão cair (MCP morto, por exemplo), a ponte encerra o jogo após `tickproof.orphanShutdownSeconds` (padrão 5 s). O MCP encerra sozinho quando o stdin do cliente MCP fecha.
 - Bibliotecas: ponte usa o cliente WebSocket do JDK (`java.net.http`, zero dependências no jogo); MCP usa Java-WebSocket.
 
 ## Métodos implementados
@@ -43,7 +43,7 @@ sequenceDiagram
 | `world.getBlocks`, `world.setBlocks`, `world.getEntities`, `world.inspect` | F1 | região até 32 768 blocos; força o carregamento (forceload) dos chunks tocados em mundo de teste |
 | `items.insert/extract`, `energy.insert/extract` | F1 | via capabilities (API de transfer da NeoForge 26.1) em transação |
 | `player.use`, `player.break` | F1 | FakePlayer em sobrevivência |
-| `command.run` | F1 | só em mundo de teste (`run/craftai/`) → senão `NOT_TEST_WORLD` |
+| `command.run` | F1 | só em mundo de teste (`run/tickproof/`) → senão `NOT_TEST_WORLD` |
 | `time.control`, `time.wait` | F1 | wait congelado = step exato com tick rate elevado; descongelado = sprint |
 
 Lotes (`batch_execute`) são resolvidos **no servidor MCP** (uma chamada MCP → várias chamadas à ponte).
@@ -52,7 +52,7 @@ Lotes (`batch_execute`) são resolvidos **no servidor MCP** (uma chamada MCP →
 - Todo método tem **timeout** declarado; o padrão é 10 s, e operações longas (`time.sprint`, `scenario.run`) informam progresso.
 - Erros em formato JSON-RPC com códigos próprios: `NOT_READY`, `NOT_TEST_WORLD`, `UNKNOWN_BLOCK`, `CHUNK_NOT_LOADED`, `TIMEOUT`, `GAME_CRASHED` ([[Sessões, Erros e Timeouts]]).
 - Toda chamada executa na thread do jogo (server thread ou render thread), nunca na thread de rede.
-- Respostas grandes (NBT, logs, imagens) são gravadas em `run/craftai/evidence/` e retornadas como referência (RNF-07).
+- Respostas grandes (NBT, logs, imagens) são gravadas em `run/tickproof/evidence/` e retornadas como referência (RNF-07).
 
 ## Questões abertas
 - ~~Biblioteca WebSocket dentro do jogo~~ — resolvido: cliente WebSocket do JDK na ponte (direção invertida).

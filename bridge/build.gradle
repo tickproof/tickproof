@@ -1,11 +1,11 @@
-// Mod-ponte (ver vault: Ponte Servidor, Ponte Cliente). Mod id: craftai_bridge
+// Mod-ponte (ver vault: Ponte Servidor, Ponte Cliente). Mod id: tickproof_bridge
 plugins {
     id 'java-library'
     id 'net.neoforged.moddev' version "${moddev_version}"
     id 'maven-publish'
 }
 
-base { archivesName = 'craftai-bridge' }
+base { archivesName = 'tickproof-bridge' }
 
 // O protocolo é compilado junto com a ponte; o Gson vem do próprio Minecraft.
 sourceSets.main.java.srcDir(rootProject.file('protocol/src/main/java'))
@@ -13,7 +13,7 @@ sourceSets.main.java.srcDir(rootProject.file('protocol/src/main/java'))
 neoForge {
     version = project.neo_version
     mods {
-        craftai_bridge { sourceSet(sourceSets.main) }
+        tickproof_bridge { sourceSet(sourceSets.main) }
     }
 }
 
@@ -21,7 +21,7 @@ var generateModMetadata = tasks.register('generateModMetadata', ProcessResources
     var props = [
             minecraft_version_range: minecraft_version_range,
             neo_version            : neo_version,
-            craftai_version        : craftai_version,
+            tickproof_version        : tickproof_version,
     ]
     inputs.properties props
     expand props
@@ -31,12 +31,12 @@ var generateModMetadata = tasks.register('generateModMetadata', ProcessResources
 sourceSets.main.resources.srcDir generateModMetadata
 neoForge.ideSyncTask generateModMetadata
 
-// Publicação local (dev.craftai:craftai-bridge) para mods fora deste repositório: o plugin dev.craftai a injeta só nas
-// runs do CraftAI. Ver docs/instalacao.md.
+// Publicação local (io.github.tickproof:tickproof-bridge) para mods fora deste repositório: o plugin io.github.tickproof a injeta só nas
+// runs do Tickproof. Ver docs/instalacao.md.
 publishing {
     publications {
         bridge(MavenPublication) {
-            artifactId = 'craftai-bridge'
+            artifactId = 'tickproof-bridge'
             from components.java
         }
     }

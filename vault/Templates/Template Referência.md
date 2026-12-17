@@ -3,7 +3,7 @@ tipo: referencia
 url:
 verificado_em: {{date}}
 confiabilidade: oficial | comunidade | listagem
-tags: [craftai, tipo/referencia]
+tags: [tickproof, tipo/referencia]
 relacionados: []
 ---
 

@@ -3,7 +3,7 @@ tipo: adr
 id: ADR-011
 status: aceito
 decisoes_origem: [D19]
-tags: [craftai, tipo/adr, status/aceito]
+tags: [tickproof, tipo/adr, status/aceito]
 criado: 2026-12-16
 atualizado: 2026-12-16
 relacionados: ["[[Controle de Tempo e Determinismo]]"]

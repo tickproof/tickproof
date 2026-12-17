@@ -1,7 +1,7 @@
 ---
 tipo: glossario
 status: vivo
-tags: [craftai, tipo/glossario]
+tags: [tickproof, tipo/glossario]
 criado: 2026-12-16
 atualizado: 2026-12-16
 ---
@@ -21,7 +21,7 @@ atualizado: 2026-12-16
 | **FakePlayer** | Jogador simulado do lado servidor ([[Jogador Simulado]]) |
 | **GameTest** | Framework de testes nativo do Minecraft ([[GameTest e Testframeworks]]) |
 | **Golden image** | Imagem de referência para comparação visual |
-| **Instância** | Processo do jogo controlado pelo CraftAI ([[Ciclo de Vida de Instâncias]]) |
+| **Instância** | Processo do jogo controlado pelo Tickproof ([[Ciclo de Vida de Instâncias]]) |
 | **Inspetor** | Extensão registrada por um mod que expõe campos e ações semânticas |
 | **Manifesto** | Arquivo com hashes dos cenários aprovados ([[Proteção de Testes Aprovados]]) |
 | **MCP** | Model Context Protocol: protocolo de ferramentas e recursos entre agentes e servidores |

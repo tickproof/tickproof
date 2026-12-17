@@ -1,7 +1,7 @@
 ---
 tipo: seguranca
 status: aceito
-tags: [craftai, tipo/seguranca]
+tags: [tickproof, tipo/seguranca]
 criado: 2026-12-16
 atualizado: 2026-12-16
 relacionados: ["[[ADR-019 Isolamento e Segurança da Ponte]]", "[[Persistência, Logs e Evidências]]"]
@@ -9,8 +9,8 @@ relacionados: ["[[ADR-019 Isolamento e Segurança da Ponte]]", "[[Persistência,
 
 # Isolamento de Mundos
 
-- Todos os mundos do CraftAI vivem em `run/craftai/worlds/` ([[Persistência, Logs e Evidências]]).
-- Um **mundo de teste** é marcado por um arquivo/flag criado pelo CraftAI na criação do mundo. A [[Ponte Servidor]] verifica a marca antes de permitir comandos arbitrários e operações destrutivas (`NOT_TEST_WORLD`).
+- Todos os mundos do Tickproof vivem em `run/tickproof/worlds/` ([[Persistência, Logs e Evidências]]).
+- Um **mundo de teste** é marcado por um arquivo/flag criado pelo Tickproof na criação do mundo. A [[Ponte Servidor]] verifica a marca antes de permitir comandos arbitrários e operações destrutivas (`NOT_TEST_WORLD`).
 - Execuções de regressão usam **cópia efêmera** por execução, apagada ao final (configurável para depuração).
 - O mundo persistente de exploração pode ser **resetado** por ferramenta (recria a partir do preset).
-- Nenhuma ferramenta aceita caminho de arquivo arbitrário; caminhos são sempre relativos às pastas do CraftAI.
+- Nenhuma ferramenta aceita caminho de arquivo arbitrário; caminhos são sempre relativos às pastas do Tickproof.

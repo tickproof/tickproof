@@ -3,7 +3,7 @@ tipo: adr
 id: ADR-020
 status: aceito
 decisoes_origem: [D33]
-tags: [craftai, tipo/adr, status/aceito]
+tags: [tickproof, tipo/adr, status/aceito]
 criado: 2026-12-16
 atualizado: 2026-12-16
 relacionados: ["[[Posicionamento e Diferenciais]]", "[[MCPs para Minecraft]]"]
@@ -18,7 +18,7 @@ Aceito (2026-12-16)
 Já existem mods MCP dentro do jogo, inclusive para NeoForge (yamcmcp, BBMCP; ver [[MCPs para Minecraft]]). Todos que encontramos embutem o MCP no cliente e nenhum é um framework de testes de regressão.
 
 ## Decisão
-O CraftAI é construído **do zero**, com arquitetura própria (MCP externo, ponte servidor + cliente). Os projetos existentes servem como **referência de catálogo de ferramentas**, não como base de código.
+O Tickproof é construído **do zero**, com arquitetura própria (MCP externo, ponte servidor + cliente). Os projetos existentes servem como **referência de catálogo de ferramentas**, não como base de código.
 
 ## Alternativas consideradas
 | Alternativa | Vantagens | Desvantagens | Motivo da rejeição |

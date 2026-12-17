@@ -1,10 +1,10 @@
 ---
 tipo: spec-feature
 feature: crusher
-mod: craftai_example
+mod: tickproof_example
 status: aceito
 cenarios: []
-tags: [craftai, tipo/spec]
+tags: [tickproof, tipo/spec]
 criado: 2026-12-16
 atualizado: 2026-12-17
 ---
@@ -37,9 +37,9 @@ Transforma minério (ou minério bruto) em pó, dobrando o rendimento, ao custo 
 ## Receitas
 | Entrada | Saída |
 |---|---|
-| `minecraft:raw_iron`, `iron_ore`, `deepslate_iron_ore` | 2× `craftai_example:iron_dust` |
-| `minecraft:raw_gold`, `gold_ore`, `deepslate_gold_ore` | 2× `craftai_example:gold_dust` |
-| `minecraft:raw_copper`, `copper_ore`, `deepslate_copper_ore` | 2× `craftai_example:copper_dust` |
+| `minecraft:raw_iron`, `iron_ore`, `deepslate_iron_ore` | 2× `tickproof_example:iron_dust` |
+| `minecraft:raw_gold`, `gold_ore`, `deepslate_gold_ore` | 2× `tickproof_example:gold_dust` |
+| `minecraft:raw_copper`, `copper_ore`, `deepslate_copper_ore` | 2× `tickproof_example:copper_dust` |
 
 ## Valores de referência
 | Parâmetro | Valor | Tolerância |
@@ -57,9 +57,9 @@ Transforma minério (ou minério bruto) em pó, dobrando o rendimento, ao custo 
 - No tick em que o triturador é colocado ao lado do gerador, a ordem de tick pode fazer o primeiro tick não ter energia
   (o ciclo completa após 201 ticks de jogo). Testes devem medir o ciclo a partir de energia disponível.
 
-## Bugs plantáveis (para validar o CraftAI)
-Ativados por `-Dcraftai_example.bugs=<lista>` (no MCP: `instance_start` com
-`systemProperties: {"craftai_example.bugs": "single_output"}`). Nunca ativos por padrão.
+## Bugs plantáveis (para validar o Tickproof)
+Ativados por `-Dtickproof_example.bugs=<lista>` (no MCP: `instance_start` com
+`systemProperties: {"tickproof_example.bugs": "single_output"}`). Nunca ativos por padrão.
 
 | Flag | Efeito | Regra violada |
 |---|---|---|
@@ -76,7 +76,7 @@ Ativados por `-Dcraftai_example.bugs=<lista>` (no MCP: `instance_start` com
 - Upgrades de velocidade, receitas por datapack, saídas secundárias.
 
 ## Cenários vinculados
-Em `example-mod/src/craftai/scenarios/crusher/` (rodam com `./gradlew :example-mod:craftaiTest`):
+Em `example-mod/src/tickproof/scenarios/crusher/` (rodam com `./gradlew :example-mod:tickproofTest`):
 
 | Cenário | Regras | Bugs plantados que derruba |
 |---|---|---|

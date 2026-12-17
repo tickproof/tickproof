@@ -3,7 +3,7 @@ tipo: adr
 id: ADR-008
 status: aceito
 decisoes_origem: [D13]
-tags: [craftai, tipo/adr, status/aceito]
+tags: [tickproof, tipo/adr, status/aceito]
 criado: 2026-12-16
 atualizado: 2026-12-16
 relacionados: ["[[GUIs e Menus]]", "[[EP-15 GUI Semântica]]"]
@@ -18,7 +18,7 @@ Aceito (2026-12-16)
 GUIs de máquinas são implementadas sobre `AbstractContainerMenu` (slots, botões, dados sincronizados). Clicar por coordenadas de pixel quebra com qualquer mudança de layout, escala de interface ou resolução.
 
 ## Decisão
-O CraftAI interage com GUIs pela **camada semântica do menu** (slots, cliques em slot, botões do menu, dados sincronizados). A aparência é registrada como **screenshot da GUI aberta**, usada como evidência e, na regressão, opcionalmente comparada por golden image ([[ADR-009 Validação Visual Combinada por Modo]]).
+O Tickproof interage com GUIs pela **camada semântica do menu** (slots, cliques em slot, botões do menu, dados sincronizados). A aparência é registrada como **screenshot da GUI aberta**, usada como evidência e, na regressão, opcionalmente comparada por golden image ([[ADR-009 Validação Visual Combinada por Modo]]).
 
 ## Alternativas consideradas
 | Alternativa | Vantagens | Desvantagens | Motivo da rejeição |
